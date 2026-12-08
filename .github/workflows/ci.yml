@@ -1,0 +1,73 @@
+name: Verify Chiral Curvature Rectification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy pytest mpmath
+
+      - name: Run AST zero-float symbolic pytest suite
+        run: pytest -v tests/test_chiral_rectification.py
+
+      - name: Verify Figure 1 coordinates match main.tex verbatim
+        run: |
+          python scripts/compute_fig1_coords.py > /dev/null
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/fig1_coords.json").read_text(encoding="utf-8"))
+          tex = Path("paper/main.tex").read_text(encoding="utf-8")
+          for key in ("panel_a_wh_coords", "panel_b_generic_coords", "panel_b_rank1_coords", "panel_b_lower_coords"):
+              assert data[key] in tex, f"Missing verbatim Figure 1 series {key}: {data[key]}"
+          print("FIGURE_1_VERBATIM_COORDS_MATCH")
+          EOF
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 library and audit 18/18 theorems
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > ../audit_output.txt
+          cat ../audit_output.txt
+          python - <<'EOF'
+          import re
+          from pathlib import Path
+          out = Path("../audit_output.txt").read_text(encoding="utf-8")
+          src = Path("ChiralCurvatureRectification.lean").read_text(encoding="utf-8")
+          clean_src = src.replace("zero sorry", "").replace("0 sorry", "")
+          assert "sorry" not in clean_src.lower(), "Found sorry in Lean source!"
+          clean_nd = src.replace("zero native_decide", "").replace("zero `native_decide`", "")
+          assert "native_decide" not in clean_nd, "Found native_decide in Lean source!"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = set()
+          for m in re.finditer(r"'([^']+)' does not depend on any axioms", out):
+              seen.add(m.group(1))
+          for m in re.finditer(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out, re.DOTALL):
+              name = m.group(1)
+              seen.add(name)
+              axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+              bad = axs - allowed
+              assert not bad, f"Forbidden axioms in {name}: {bad}"
+          assert len(seen) == 18, f"Expected 18 distinct audited theorems, got {len(seen)}: {sorted(seen)}"
+          print(f"LEAN4_AXIOM_AUDIT_PASS: {len(seen)}/18 theorems, core axioms only.")
+          EOF

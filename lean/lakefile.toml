@@ -1,0 +1,10 @@
+name = "chiral_curvature_rectification"
+version = "1.0.0"
+defaultTargets = ["ChiralCurvatureRectification", "AuditAxioms"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "ChiralCurvatureRectification"
+
+[[lean_lib]]
+name = "AuditAxioms"

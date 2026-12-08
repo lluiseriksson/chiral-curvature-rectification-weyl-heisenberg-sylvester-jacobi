@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Chiral Curvature Rectification in N >= 3 Weyl-Heisenberg Quantum Markov Semigroups: Universal Hadamard-Adjoint Reduction, Sylvester-Cartan Inertia Ceilings, Mittag-Leffler Exact Saturation, and Kernel-Certified Breaking of the Qubit Barrier"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+    affiliation: "Independent Researcher, Ostersund, Sweden"
+version: "1.0.0"
+date-released: "2026-12-08"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi"
+keywords:
+  - "quantum Markov semigroups"
+  - "complete Bakry-Emery curvature"
+  - "chiral curvature rectification"
+  - "Weyl-Heisenberg channels"
+  - "Sylvester law of inertia"
+  - "Mittag-Leffler polynomials"
+  - "Jacobi tridiagonal matrices"
+  - "Lean 4 formalization"

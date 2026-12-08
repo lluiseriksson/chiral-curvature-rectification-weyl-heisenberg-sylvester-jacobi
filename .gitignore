@@ -1,0 +1,12 @@
+paper/qa/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+lean/.lake/
+__pycache__/
+.pytest_cache/
+*.pyc
+audit_output.txt
