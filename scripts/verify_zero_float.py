@@ -289,10 +289,9 @@ def verify_theorem_1_master_choi_reduction() -> dict[str, object]:
         return acc
 
     # Test ALL 64 basis pairs (p, q) in {0..7} x {0..7}:
-    # LHS: 480 * Gamma_2^coh(W_p, W_q)
-    #    = 120 * ( [iH, 2 Gamma_1(W_p, W_q)] - 2 Gamma_1([iH, W_p], W_q) - 2 Gamma_1(W_p, [iH, W_q]) )
-    # RHS: 480 * sum_{a,c} (M_int[a][c] / 120) * (sq[a] [W_a, W_p])^* (sq[c] [W_c, W_q])
-    #    = 4 * sum_{a,c} sq[a] * sq[c] * M_int[a][c] * ([W_a, W_p])^* ([W_c, W_q])
+    # Multiplying both sides by 480:
+    #   LHS: 120 * ( [iH, 2 Gamma_1(W_p, W_q)] - 2 Gamma_1([iH, W_p], W_q) - 2 Gamma_1(W_p, [iH, W_q]) )
+    #   RHS: 2 * sum_{a,c} sq[a] * sq[c] * M_int[a][c] * ([W_a, W_p])^* ([W_c, W_q])
     comm_Wa_iHWp = [
         [zmatsub(zmatmul(basis[a], comm_iH_Wp[p]), zmatmul(comm_iH_Wp[p], basis[a])) for p in range(8)]
         for a in range(8)
@@ -574,12 +573,43 @@ def verify_theorem_4_witness_and_embedding() -> dict[str, object]:
             tr2 = zadd(zadd(p2[0][0], p2[1][1]), zadd(p2[2][2], p2[3][3]))
             assert tr2 == (0, 0)
 
+    # Exact N = 6 Weyl-Heisenberg subgroup H_{3,2} = {W_{2a, 2b}^{(6)}} closure & zero cross-adjoint
+    # In Z[omega], zeta_6 = -omega^2 = 1 + omega satisfies zeta_6^6 = 1 and zeta_6^2 = omega!
+    zeta6 = (1, 1)
+    Z0 = (0, 0)
+    Z1 = (1, 0)
+    X6 = [[Z1 if (i - j) % 6 == 1 else Z0 for j in range(6)] for i in range(6)]
+    z6_pows = [Z1]
+    for _ in range(5):
+        z6_pows.append(zmul(z6_pows[-1], zeta6))
+    Z6 = [[z6_pows[i] if i == j else Z0 for j in range(6)] for i in range(6)]
+    sub_keys6 = [(2 * a, 2 * b) for a in range(3) for b in range(3) if not (a == 0 and b == 0)]
+    ext_keys6 = [(a, b) for a in range(6) for b in range(6) if not (a == 0 and b == 0) and (a, b) not in sub_keys6]
+    assert len(sub_keys6) == 8 and len(ext_keys6) == 27
+    sub_basis6 = [zmatmul(zmatpow(X6, a), zmatpow(Z6, b)) for a, b in sub_keys6]
+    ext_basis6 = [zmatmul(zmatpow(X6, a), zmatpow(Z6, b)) for a, b in ext_keys6]
+    # Verify subgroup relation: X6^2 Z6^2 == zeta_6^{-4} Z6^2 X6^2 == omega Z6^2 X6^2 (exact conjugate of N=3!)
+    lhs6 = zmatmul(zmatpow(X6, 2), zmatpow(Z6, 2))
+    rhs6 = zmatmul(zmatpow(Z6, 2), zmatpow(X6, 2))
+    assert lhs6 == [[zmul((0, 1), x) for x in row] for row in rhs6]
+    # Verify zero cross-adjoint Tr(E^* [S1, S2]) == 0 for subgroup generators S1, S2 and all 27 external E
+    for S1 in sub_basis6[:3]:
+        for S2 in sub_basis6[:3]:
+            comm6 = zmatsub(zmatmul(S1, S2), zmatmul(S2, S1))
+            for E6 in ext_basis6:
+                prod6 = zmatmul(zmatH(E6), comm6)
+                tr6 = Z0
+                for ii in range(6):
+                    tr6 = zadd(tr6, prod6[ii][ii])
+                assert tr6 == Z0
+
     return {
         "rayleigh_exact": str(rayleigh),
         "certified_ratio_exact": str(cert_ratio),
         "sos_min_pair_margin": int(min_margin),
         "ldl_all_8_pivots_positive": len(D_pivots) == 8,
         "su3_into_su4_block_exact": True,
+        "wh_n6_subgroup_exact": True,
     }
 
 
@@ -588,7 +618,7 @@ def verify_theorem_5_c3_monochromatic_rigidity() -> dict[str, object]:
     Exact polynomial proof of Theorem 5:
       (a) On a single C_3 coset with rate square-roots (r1, r2, r3) -> ratios u = r2/r1 >= 1, v = r3/r2 >= 1:
           X = v(u^2 - 1), Y = u(v^2 - 1), W = u^2 v^2 - 1 satisfy:
-            W - (X + Y) = (u - 1)(v - 1)(u v + 1) >= 0,
+            W - (X + Y) = (u - 1)(v - 1)(u v - 1) >= 0,
             (s^2 + 2 W^2)^3 - 27 s^4 W^2 = (W^2 - s^2)(8 W^4 + 19 s^2 W^2 + s^2(W^2 - s^2)) >= 0,
           hence (X^2 + Y^2 + W^2)^3 >= 54 X^2 Y^2 W^2.
       (b) Rescaled cubic w^3 - 6 w - c = 0 with |c| <= 4 satisfies

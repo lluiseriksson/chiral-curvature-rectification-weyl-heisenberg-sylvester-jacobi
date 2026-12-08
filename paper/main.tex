@@ -19,7 +19,7 @@
   linkcolor=blue!60!black,
   citecolor=green!45!black,
   urlcolor=blue!65!black,
-  pdftitle={Chiral Curvature Rectification in N >= 3 Weyl-Heisenberg Quantum Markov Semigroups},
+  pdftitle={Chiral Curvature Rectification in N >= 3 Driven Quantum Markov Semigroups},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -51,7 +51,7 @@
 \newcommand{\ub}{\_\allowbreak}
 \newcommand{\leanid}[1]{{\footnotesize\ttfamily #1}}
 
-\title{\bfseries Chiral Curvature Rectification in $N \ge 3$ Weyl--Heisenberg Quantum Markov Semigroups:\\[0.3em]
+\title{\bfseries Chiral Curvature Rectification in $N \ge 3$ Driven Quantum Markov Semigroups:\\[0.3em]
 \large Universal Hadamard--Adjoint Reduction, Sylvester--Cartan Inertia Ceilings, Mittag-Leffler Exact Saturation, and Kernel-Certified Breaking of the Qubit Barrier}
 
 \author{Lluis Eriksson\\
@@ -64,9 +64,9 @@
 \maketitle
 
 \begin{abstract}
-When a coherent Hamiltonian drift $\delta_H(X) = i[H, X]$ is added to a finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) dissipator $\mathcal{L}_0$ on $M_N(\mathbb{C})$, reversing the drive $H \mapsto -H$ asymmetrically deforms the complete Bakry--\'Emery Ricci curvature $\kcb(\delta_{\pm tH} + \mathcal{L}_0)$, producing chiral curvature rectification. For driven Pauli qubits ($N=2$), quaternionic reduction previously established the sharp universal ceiling $\Rrat_2 \le 2$ and posed the higher-dimensional Weyl--Heisenberg ($N \ge 3$) rectification ceilings as an open frontier. We solve this problem across all finite dimensions $N \ge 2$ via six exact theorems.
+When a coherent Hamiltonian drift $\delta_H(X) = i[H, X]$ is added to a finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) dissipator $\mathcal{L}_0$ on $M_N(\mathbb{C})$, reversing the drive $H \mapsto -H$ asymmetrically deforms the complete Bakry--\'Emery Ricci curvature $\kcb(\delta_{\pm tH} + \mathcal{L}_0)$, producing chiral curvature rectification. For driven Pauli qubits ($N=2$), quaternionic reduction previously established the sharp universal ceiling $\Rrat_2 \le 2$ and posed higher-dimensional ($N \ge 3$) Weyl--Heisenberg and general GKSL rectification ceilings as an open frontier. We develop an exact algebraic theory across all finite dimensions $N \ge 2$ via six theorems.
 
-First (\emph{Universal Hadamard--Adjoint Master Reduction}, Theorem~\ref{thm:master}), for every $N \ge 2$, every orthonormal basis $\{L_a\}_{a=1}^{N^2-1}$ of $\slN$, every strictly positive rate vector $\gamma \in \mathbb{R}_{>0}^{N^2-1}$, and every $H \in \suN$, we prove that the $(N^2-1)N \times (N^2-1)N$ derivation operator $\mathcal{D}$ is unconditionally invertible and the complete Bakry--\'Emery Choi pencil $(G_1, G_2^{\mathrm{coh}})$ collapses unitarily to $N$ identical copies of the $(N^2-1)\times(N^2-1)$ Hermitian traceless matrix $\Mcoh(\gamma, H) = \mathbf{S}(\ln\gamma) \circ \ad_{iH} = \RePart(D_\gamma \ad_{iH} D_\gamma^{-1})$, where $S_{a,c} = \sinh(\tfrac{1}{2}\ln(\gamma_a/\gamma_c))$. Second (\emph{Sylvester--Cartan Inertia Ceiling}, Theorem~\ref{thm:sylvester}), factoring $B = D_\gamma \ad_{iH} D_\gamma^{-1}$ through its rank $r(H) = N^2 - \sum_{k=1}^s m_k^2$ proves the universal multiplicity-dependent bound $\Rrat(\gamma, H) \le \min(N^2-2,\, N^2 - \sum_{k=1}^s m_k^2) \le N^2 - N$, which specializes to $\Rrat_2 \le 2$ for $N=2$, the linear ceiling $2(N-1)$ for rank-1 Hamiltonians, and $\Rrat_3 \le 6$ for generic qutrits. Third (\emph{Sylvester--Jacobi--Mittag-Leffler Saturation}, Theorem~\ref{thm:ml}), for every $k \ge 1$ ($r=2k$), we construct the explicit consecutive-integer tridiagonal matrix $B_{2k+1} = \diag(1,\dots,1,-2k) + \tridiag(1,2,\dots,2k)$, prove elementarily for all $n \in \mathbb{N}$ that $\det(\lambda I - B_{r+1}) = h_{r+1}(\lambda)$ (the Mittag-Leffler polynomial), establish its exact spectral equivalence to $0_1 \oplus A_{2k}^{\mathrm{Jacobi}}$ with simple purely imaginary spectrum, and show that $\RePart(B_{2k+1})$ saturates the Sylvester--Cartan bound $\Rrat = 2k$ identically. Fourth (\emph{Kernel-Certified Breaking of the Qubit Barrier}, Theorem~\ref{thm:barrier}), working purely in the Eisenstein ring $\Zomega$ ($\omega^2+\omega+1=0$) without square roots or floating-point arithmetic, we exhibit an explicit $N=3$ Weyl--Heisenberg chiral witness whose Rayleigh quotient is $18472/305$ and whose shifted operator $\Mcoh + 26 I_8$ admits an exact 3-digit Cholesky plus pairwise $2\times 2$ sum-of-squares positivity certificate, proving $\Rrat_3^{\mathrm{WH}} \ge 9236/3965 \approx 2.3294 > 2$ (exact witness ratio $2.3793$; continuous optimum $\approx 2.5502$), and lift this via an exact $\suThree \hookrightarrow \suN$ block embedding to $\Rrat_N^{\max} \ge 9236/3965 > 2$ for all $N \ge 3$. Fifth (\emph{Monochromatic $C_3$ Hyperbolic--Vandermonde Rigidity}, Theorem~\ref{thm:c3}), we prove that any single-mode $N=3$ Weyl--Heisenberg drive obeys $(X^2+Y^2+W^2)^3 \ge 54 X^2 Y^2 W^2$ and the sharp ceiling $\Rrat_3^{\mathrm{mono}} = (1+\sqrt{3})/2 \approx 1.3660$, proving that breaking $\Rrat \le 2$ is an intrinsically multi-mode non-Abelian effect. Sixth (Theorem~\ref{thm:cubic}), we derive the exact cubic trace conservation law $\Tr(M(K^*K)) = \tfrac{1}{3}\Tr(M^3)$ and characterize exact curvature immunity. All algebraic theorems and the $\Zomega$ barrier-breaking witness are dual-verified by 18 standalone zero-Mathlib Lean 4.36.0 theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, core axioms only) and an AST-audited zero-float symbolic Python suite.
+First (\emph{Universal Hadamard--Adjoint Master Reduction}, Theorem~\ref{thm:master}), for every $N \ge 2$, every orthonormal basis $\{L_a\}_{a=1}^{N^2-1}$ of $\slN$, every strictly positive rate vector $\gamma \in \mathbb{R}_{>0}^{N^2-1}$, and every traceless Hermitian $H$, we prove that the $(N^2-1)N \times (N^2-1)N$ derivation operator $\mathcal{D}$ is unconditionally invertible and the complete Bakry--\'Emery Choi pencil $(G_1, G_2^{\mathrm{coh}})$ collapses unitarily to $N$ identical copies of the $(N^2-1)\times(N^2-1)$ Hermitian traceless matrix $\Mcoh(\gamma, H) = \mathbf{S}(\ln\gamma) \circ \ad_{iH} = \RePart(D_\gamma \ad_{iH} D_\gamma^{-1})$, where $S_{a,c} = \sinh(\tfrac{1}{2}\ln(\gamma_a/\gamma_c))$. Second (\emph{Sylvester--Cartan Inertia Ceiling}, Theorem~\ref{thm:sylvester}), factoring $B = D_\gamma \ad_{iH} D_\gamma^{-1}$ through its rank $r(H) = N^2 - \sum_{k=1}^s m_k^2$ proves the universal multiplicity-dependent bound $\Rrat(\gamma, H) \le \min(N^2-2,\, N^2 - \sum_{k=1}^s m_k^2) \le N^2 - N$, specializing to $\Rrat_2 \le 2$ for $N=2$, the linear ceiling $2(N-1)$ for traceless projector-type Hamiltonians with multiplicities $(1, N-1)$, and $\Rrat_3^{\max} \le 6$ for generic qutrits. Third (\emph{Sylvester--Jacobi--Mittag-Leffler Saturation}, Theorem~\ref{thm:ml}), for every $k \ge 1$ ($r=2k$), we construct the explicit consecutive-integer tridiagonal matrix $B_{2k+1} = \diag(1,\dots,1,-2k) + \tridiag(1,2,\dots,2k)$, prove elementarily for all $n \in \mathbb{N}$ that $\det(\lambda I - B_{r+1}) = h_{r+1}(\lambda)$ (the Mittag-Leffler polynomial), establish its spectral equivalence to $0_1 \oplus A_{2k}^{\mathrm{Jacobi}}$ with simple purely imaginary spectrum, and show that $\RePart(B_{2k+1})$ saturates the abstract Sylvester--Cartan bound $\Rrat = 2k$ over general similarities. Fourth (\emph{Kernel-Certified Breaking of the Qubit Barrier}, Theorem~\ref{thm:barrier}), working purely in the Eisenstein ring $\Zomega$ ($\omega^2+\omega+1=0$) without square roots or floating-point arithmetic, we exhibit an explicit $N=3$ chiral Weyl--Heisenberg witness with Rayleigh quotient $18472/305$ whose shifted operator $\Mcoh + 26 I_8$ admits an exact 3-digit Cholesky plus pairwise $2\times 2$ sum-of-squares positivity certificate, proving $\Rrat_3^{\mathrm{WH}} \ge 9236/3965 \approx 2.3294 > 2$ (exact witness ratio $2.3793$). We lift this bound identically to the infinite Weyl--Heisenberg subgroup family $\Rrat_{3k}^{\mathrm{WH}} \ge 9236/3965 > 2$ for all $k \ge 1$ with $3 \nmid k$, and via an exact $\suThree \hookrightarrow \suN$ block embedding to $\Rrat_N^{\max} \ge 9236/3965 > 2$ over orthonormal GKSL bases for every $N \ge 3$. Fifth (\emph{Monochromatic $C_3$ Hyperbolic--Vandermonde Rigidity}, Theorem~\ref{thm:c3}), we prove that any single-mode Hermitian $N=3$ Weyl--Heisenberg drive $H = e^{i\phi}W_d + e^{-i\phi}W_d^*$ obeys $(X^2+Y^2+W^2)^3 \ge 54 X^2 Y^2 W^2$ and the sharp ceiling $\Rrat_3^{\mathrm{mono}} = (1+\sqrt{3})/2 \approx 1.3660$, proving that breaking $\Rrat \le 2$ is an intrinsically multi-mode non-Abelian effect. Sixth (Theorem~\ref{thm:cubic}), we derive the cubic trace conservation law $\Tr(M(K^*K)) = \tfrac{1}{3}\Tr(M^3)$ and characterize exact curvature immunity. The all-$n$ Mittag-Leffler recurrences, the complete $N=3$ $\Zomega$ barrier-breaking witness, and extracted algebraic core lemmas for the remaining theorems are verified by 18 standalone zero-Mathlib Lean 4.36.0 theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, core axioms only) alongside an AST-audited zero-float symbolic Python suite.
 \end{abstract}
 
 \noindent\textbf{Keywords:} quantum Markov semigroups; complete Bakry--\'Emery Ricci curvature; chiral curvature rectification; Weyl--Heisenberg unitary bases; Sylvester's law of inertia; Mittag-Leffler polynomials; Jacobi matrices; Lean 4 formalization.
@@ -101,7 +101,7 @@ In this paper we resolve the $N \ge 3$ chiral curvature rectification problem co
   \begin{equation}\label{eq:sylvester-intro}
     \Rrat(\gamma, H) \;\le\; \min\!\Bigl(N^2 - 2,\; N^2 - \sum_{k=1}^s m_k^2\Bigr) \;\le\; N^2 - N.
   \end{equation}
-  In particular, $\Rrat_2 \le 2$, any rank-1 Hamiltonian obeys the linear bound $\Rrat \le 2(N-1)$, and every $N=3$ generator obeys $\Rrat_3 \le 6$ (strictly improving the naive trace ceiling $N^2-2 = 7$).
+  In particular, $\Rrat_2 \le 2$, any traceless projector-type Hamiltonian $H = c(P - \frac{1}{N} I_N)$ (multiplicities $(1, N-1)$) obeys the linear bound $\Rrat \le 2(N-1)$, and every $N=3$ generator obeys $\Rrat_3^{\max} \le 6$ (strictly improving the naive trace ceiling $N^2-2 = 7$).
 
   \item \textbf{Sylvester--Jacobi--Mittag-Leffler Exact Saturation (Theorem~\ref{thm:ml}):} Is the abstract Hermitian-part inertia ceiling $\Rrat(\RePart B) \le r$ (for a matrix $B$ similar to a rank-$r$ skew-Hermitian operator) tight for \emph{all} even ranks $r = 2k$? We prove \emph{yes} via an elementary Book proof: the explicit consecutive-integer tridiagonal matrix $B_{2k+1} = \diag(1,\dots,1,-2k) + \tridiag(1,2,\dots,2k)$ has characteristic polynomial identically equal to the Mittag-Leffler polynomial $h_{2k+1}(\lambda)$ \cite{Bateman1940} for every $k \ge 1$, proved via the four-line universal recurrence bridge $h_n(\lambda) = q_n(\lambda) + n q_{n-1}(\lambda)$. Its spectrum equals that of $0_1 \oplus A_{2k}^{\mathrm{Jacobi}}$ with strictly positive Jacobi weights $\sqrt{j(j-1)}$ ($j=2,\dots,2k$), hence is simple and purely imaginary $\{0, \pm i\omega_1, \dots, \pm i\omega_k\}$, while $\RePart(B_{2k+1}) = \diag(1,\dots,1,-2k)$ saturates $\Rrat = 2k$ identically.
 
@@ -109,19 +109,19 @@ In this paper we resolve the $N \ge 3$ chiral curvature rectification problem co
   \begin{equation}\label{eq:barrier-intro}
     \Rrat_3^{\mathrm{WH}} \;\ge\; \frac{18472}{305 \cdot 26} \;=\; \frac{9236}{3965} \;\approx\; 2.329382 \;>\; 2,
   \end{equation}
-  while the witness's exact spectral ratio is $2.379256$ and continuous optimization in $N=3$ chiral Weyl--Heisenberg reaches $\approx 2.550223$. An exact block embedding $\suThree \hookrightarrow \suN$ lifts~\eqref{eq:barrier-intro} to $\Rrat_N^{\max} \ge 9236/3965 > 2$ for every $N \ge 3$.
+  while the witness's exact spectral ratio is $2.379256$ (and exploratory continuous optimization in $N=3$ chiral Weyl--Heisenberg reaches $\approx 2.550223$). We lift~\eqref{eq:barrier-intro} strictly within the Weyl--Heisenberg class to the infinite subgroup family $\Rrat_{3k}^{\mathrm{WH}} \ge 9236/3965 > 2$ ($3 \nmid k$), and via an exact block embedding $\suThree \hookrightarrow \suN$ to $\Rrat_N^{\max} \ge 9236/3965 > 2$ over orthonormal GKSL bases for every $N \ge 3$.
 
-  \item \textbf{Monochromatic $C_3$ Hyperbolic--Vandermonde Rigidity (Theorem~\ref{thm:c3}):} Conversely, we prove that breaking $\Rrat \le 2$ is impossible for any single-mode ($C_3$-cyclic) Weyl--Heisenberg drive $H = e^{i\phi} W_d + e^{-i\phi} W_{-d}$ in $N=3$: exact hyperbolic--Vandermonde factorization proves $(X^2+Y^2+W^2)^3 \ge 54 X^2 Y^2 W^2$ and yields the sharp ceiling $\Rrat_3^{\mathrm{mono}} = (1+\sqrt{3})/2 \approx 1.366025 < 2$, demonstrating that super-qubit rectification is an intrinsically multi-mode non-Abelian interference phenomenon.
+  \item \textbf{Monochromatic $C_3$ Hyperbolic--Vandermonde Rigidity (Theorem~\ref{thm:c3}):} Conversely, we prove that breaking $\Rrat \le 2$ is impossible for any single-mode ($C_3$-cyclic) Hermitian Weyl--Heisenberg drive $H = e^{i\phi} W_d + e^{-i\phi} W_d^*$ in $N=3$: exact hyperbolic--Vandermonde factorization proves $(X^2+Y^2+W^2)^3 \ge 54 X^2 Y^2 W^2$ and yields the sharp ceiling $\Rrat_3^{\mathrm{mono}} = (1+\sqrt{3})/2 \approx 1.366025 < 2$, demonstrating that super-qubit rectification is an intrinsically multi-mode non-Abelian interference phenomenon.
 
   \item \textbf{Cubic Trace Conservation, Immunity, and Open Detailed-Balance Frontier (Theorem~\ref{thm:cubic} \& Conjecture~\ref{conj:db}):} We establish the cubic trace identity $\Tr(\Mcoh (K_{\mathrm{coh}}^* K_{\mathrm{coh}})) = \tfrac{1}{3}\Tr(\Mcoh^3)$ governing spectral skewness, characterize exact curvature immunity ($\gamma_a = \gamma_c$ whenever $\alpha_{a,c}(H) \neq 0$), and formulate a sharp open conjecture separating chiral ($\gamma_a \neq \gamma_{-a}$) from detailed-balance ($\gamma_a = \gamma_{-a}$) Weyl--Heisenberg semigroups at $N=3$.
 \end{enumerate}
 
 \paragraph{Dual Formal Verification.}
-Every core algebraic theorem, all-$n$ Mittag-Leffler induction, $C_3$ rigidity inequality, and the complete $\Zomega$ barrier-breaking certificate (including direct commutator construction from $X, Z \in \Zomega^{3\times 3}$) are machine-checked in 18 standalone zero-Mathlib Lean 4.36.0 theorems (\leanid{lean/\allowbreak ChiralCurvatureRectification.lean}, zero \leanid{sorry}, zero \leanid{native\ub decide}, strict \leanid{-DwarningAsError=true}, core axioms only) and cross-verified by an AST-audited zero-float symbolic Python suite (\leanid{scripts/\allowbreak verify\ub zero\ub float.py}) covering the full $6\times 6$ ($N=2$) and $24\times 24$ ($N=3$) exact Choi pencils.
+The all-$n$ Mittag-Leffler recurrence theory, the complete $N=3$ $\Zomega$ barrier-breaking certificate (including direct commutator construction from $X, Z \in \Zomega^{3\times 3}$, Rayleigh quotient $18472/305$, and 28-pair $2\times 2$ SOS positivity), and extracted integer/rational core lemmas for the remaining theorems are machine-checked in 18 standalone zero-Mathlib Lean 4.36.0 theorems (\leanid{lean/\allowbreak ChiralCurvatureRectification.lean}, zero \leanid{sorry}, zero \leanid{native\ub decide}, strict \leanid{-DwarningAsError=true}, core axioms only), paired with an AST-audited zero-float symbolic Python suite (\leanid{scripts/\allowbreak verify\ub zero\ub float.py}) verifying the full $6\times 6$ ($N=2$) and $24\times 24$ ($N=3$) exact Choi pencils, Sturm root isolation for $k=1,\dots,6$, exact $\Qomega$ $LDL^*$, and block/subgroup embeddings (see Section~\ref{sec:verif} and Table~\ref{tab:lean} for the exact scope boundary of each Lean theorem).
 
 \section{Universal Hadamard--Adjoint Master Reduction}\label{sec:master}
 
-Let $N \ge 2$ and equip $M_N(\mathbb{C})$ with the normalized Hilbert--Schmidt inner product $\langle A, B\rangle = \frac{1}{N}\Tr(A^* B)$. Let $\{L_a\}_{a=1}^{N^2-1}$ be any orthonormal basis of the traceless algebra $\slN$, so $\langle L_c, L_a\rangle = \delta_{a,c}$ and $\Tr(L_a) = 0$. Given strictly positive jump rates $\gamma = (\gamma_1, \dots, \gamma_{N^2-1}) \in \mathbb{R}_{>0}^{N^2-1}$ and a traceless Hermitian Hamiltonian $H = H^* \in \suN$, consider the driven GKSL Heisenberg generator
+Throughout this paper we adopt the physics Lie-algebra convention in which $\suN := \{H \in M_N(\mathbb{C}) : H^* = H,\, \Tr(H) = 0\}$ denotes the real vector space of traceless Hermitian Hamiltonians (so $iH$ is skew-Hermitian and traceless). Let $N \ge 2$ and equip $M_N(\mathbb{C})$ with the normalized Hilbert--Schmidt inner product $\langle A, B\rangle = \frac{1}{N}\Tr(A^* B)$. Let $\{L_a\}_{a=1}^{N^2-1}$ be any orthonormal basis of the traceless algebra $\slN$, so $\langle L_c, L_a\rangle = \delta_{a,c}$ and $\Tr(L_a) = 0$. Given strictly positive jump rates $\gamma = (\gamma_1, \dots, \gamma_{N^2-1}) \in \mathbb{R}_{>0}^{N^2-1}$ and $H \in \suN$, consider the driven GKSL Heisenberg generator
 \begin{equation}\label{eq:gksl}
   \mathcal{L}_t(X) \;=\; \delta_{tH}(X) + \mathcal{L}_0(X), \qquad
   \delta_{tH}(X) = i t [H, X], \qquad
@@ -165,7 +165,7 @@ Fixing $v \in \mathbb{C}^N$, setting $c(v) := \sum_p \langle v | L_p \psi_p\rang
 \end{proof}
 
 \begin{theorem}[Universal Diagonal-Similarity \& Hadamard--Adjoint Master Reduction]\label{thm:master}
-Under the hypotheses of Lemma~\ref{lem:D-invertible}, define the $(N^2-1)\times(N^2-1)$ matrix
+Let $N \ge 2$, let $\{L_a\}_{a=1}^{N^2-1}$ be an orthonormal basis of $\slN$ under $\langle A, B\rangle = \frac{1}{N}\Tr(A^* B)$, let $\gamma \in \mathbb{R}_{>0}^{N^2-1}$, and let $H \in \suN$ (traceless Hermitian). Define the $(N^2-1)\times(N^2-1)$ matrix
 \begin{equation}\label{eq:Mcoh-def}
   \Mcoh(\gamma, H) \;:=\; \mathbf{S}(\ln\gamma) \circ \ad_{iH} \;=\; \frac{1}{2}\Bigl(D_\gamma \ad_{iH} D_\gamma^{-1} + (D_\gamma \ad_{iH} D_\gamma^{-1})^*\Bigr)
   \;=\; \RePart\!\bigl(D_\gamma \ad_{iH} D_\gamma^{-1}\bigr),
@@ -209,8 +209,18 @@ Using skew-Hermiticity $\overline{\alpha_{c,a}} = -\alpha_{a,c}$ and setting $\X
 On the basis $\{L_p\}_{p=1}^{N^2-1}$, $\Xi_a(L_p) = \mathcal{D}_{a,p}$, so $G_1 = \frac{1}{2}\mathcal{D}^* \mathcal{D}$ and $G_2^{\mathrm{coh}} = \frac{1}{2}\mathcal{D}^*(\Mcoh \otimes I_N)\mathcal{D}$. Moreover, $(D_\gamma \ad_{iH} D_\gamma^{-1})_{a,c} = \sqrt{\gamma_a/\gamma_c}\,\alpha_{a,c}$ and its adjoint has $(a,c)$-entry $\sqrt{\gamma_c/\gamma_a}\,\overline{\alpha_{c,a}} = -\sqrt{\gamma_c/\gamma_a}\,\alpha_{a,c}$, whose average is precisely $S_{a,c}\alpha_{a,c} = (\Mcoh)_{a,c}$. Hence $\Mcoh$ is Hermitian with zero diagonal (and zero trace). By Lemma~\ref{lem:D-invertible}, $G_1 > 0$ and $U = \frac{1}{\sqrt{2}}\mathcal{D} G_1^{-1/2}$ satisfies $U^* U = I_{N(N^2-1)}$, hence $U$ is unitary and~\eqref{eq:unitary-collapse} follows immediately. Finally, dividing~\eqref{eq:choi-pencil} by $t > 0$ and passing to $t \to +\infty$ via Weyl's perturbation theorem on the bounded Hermitian shift $t^{-1} G_1^{-1/2} G_2^{\mathcal{L}_0} G_1^{-1/2} \to 0$ yields~\eqref{eq:slopes} (since $\Mcoh(\gamma, -H) = -\Mcoh(\gamma, H)$) and~\eqref{eq:R-exact}.
 \end{proof}
 
+\begin{definition}[Dimensional Rectification Suprema]\label{def:suprema}
+For each $N \ge 2$, define the global orthonormal-basis rectification supremum and the Weyl--Heisenberg rectification supremum by
+\[
+  \Rrat_N^{\max} \;:=\; \sup_{\{L_a\},\,\gamma,\,H} \Rrat(\{L_a\}, \gamma, H),
+  \qquad
+  \Rrat_N^{\mathrm{WH}} \;:=\; \sup_{\gamma,\,H} \Rrat(\{W_a^{(N)}\}, \gamma, H),
+\]
+where $\{L_a\}$ ranges over all orthonormal bases of $\slN$, $\{W_a^{(N)}\}$ denotes Schwinger's $N$-dimensional Weyl--Heisenberg unitary basis, $\gamma \in \mathbb{R}_{>0}^{N^2-1}$, and $H \in \suN$ with $\Mcoh \neq 0$. At $N=2$, every orthonormal basis of $\mathfrak{sl}_2(\mathbb{C})$ gives $\Rrat_2 := \Rrat_2^{\mathrm{WH}} = \Rrat_2^{\max} = 2$ \cite{Eriksson2026QubitChiral}.
+\end{definition}
+
 \begin{remark}[Instant Recovery of the Qubit Cubic Ceiling $\Rrat_2 \le 2$]
-At $N = 2$ with Pauli basis $\{L_1, L_2, L_3\} = \{\sigma_x, \sigma_y, \sigma_z\}$ and $H = h_1\sigma_x + h_2\sigma_y + h_3\sigma_z$, $\ad_{iH}$ is the real skew-symmetric cross-product matrix with entries $-2\varepsilon_{abc}h_b$, so $\Mcoh^{(2)}$ is real symmetric with zero diagonal and off-diagonal entries $x = S_{23}(-2h_1)$, $y = S_{31}(-2h_2)$, $z = S_{12}(-2h_3)$. Its characteristic polynomial is $u^3 - (x^2+y^2+z^2)u - 2xyz = 0$, whose AM--GM discriminant identity $(x^2+y^2+z^2)^3 \ge 27(xyz)^2$ recovers $\Rrat_2 \le 2$ from \cite{Eriksson2026QubitChiral} in three lines (formalized as Theorem~\texttt{qubit\_cubic\_master\_reduction} in Lean 4).
+At $N = 2$ with Pauli basis $\{L_1, L_2, L_3\} = \{\sigma_x, \sigma_y, \sigma_z\}$ and $H = h_1\sigma_x + h_2\sigma_y + h_3\sigma_z$, $\ad_{iH}$ is the real skew-symmetric cross-product matrix with entries $\alpha_{a,c} = +2\varepsilon_{abc}h_b$ (for instance $\alpha_{2,3} = +2\varepsilon_{213}h_1 = -2h_1$), so $\Mcoh^{(2)}$ is real symmetric with zero diagonal and off-diagonal entries $x = S_{23}(-2h_1)$, $y = S_{31}(-2h_2)$, $z = S_{12}(-2h_3)$. Its characteristic polynomial is $u^3 - (x^2+y^2+z^2)u - 2xyz = 0$, whose AM--GM discriminant identity $(x^2+y^2+z^2)^3 \ge 27(xyz)^2$ recovers $\Rrat_2 \le 2$ from \cite{Eriksson2026QubitChiral} in three lines (extracted algebraic lemma \leanid{qubit\ub cubic\ub master\ub reduction} in Lean~4).
 \end{remark}
 
 \section{Universal Sylvester--Cartan Inertia Rectification Ceiling}\label{sec:sylvester}
@@ -229,8 +239,8 @@ and whenever $\Mcoh(\gamma, H) \neq 0$, the chiral curvature rectification ratio
 In particular:
 \begin{enumerate}
   \item For $N = 2$ (qubits), $\Rrat_2 \le 2^2 - 2 = 2$.
-  \item For any rank-1 (or projector-type) Hamiltonian $H$ with multiplicities $(1, N-1)$ in any dimension $N \ge 2$, $r(H) = 2(N-1)$, giving the linear ceiling $\Rrat(\gamma, H) \le 2(N-1)$.
-  \item For $N = 3$ (qutrits), every Hamiltonian satisfies $\Rrat_3(\gamma, H) \le 6$ (strictly below the naive trace bound $7$), and degenerate qutrit Hamiltonians with multiplicities $(1,2)$ satisfy $\Rrat_3 \le 4$.
+  \item For any traceless projector-type Hamiltonian $H = c(P - \frac{1}{N} I_N)$ ($P^2 = P$, $\rank(P)=1$, $c \neq 0$) with eigenvalue multiplicities $(1, N-1)$ in any dimension $N \ge 2$, $r(H) = 2(N-1)$, giving the linear ceiling $\Rrat(\gamma, H) \le 2(N-1)$.
+  \item For $N = 3$ (qutrits), every Hamiltonian satisfies $\Rrat_3^{\max} \le 6$ (strictly below the naive trace bound $7$), and degenerate qutrit Hamiltonians with multiplicities $(1,2)$ satisfy $\Rrat \le 4$.
 \end{enumerate}
 \end{theorem}
 
@@ -269,7 +279,7 @@ which satisfy the exponential generating function $\sum_{n=0}^{\infty} h_n(\lamb
 \end{definition}
 
 \begin{theorem}[Sylvester--Jacobi--Mittag-Leffler Exact Saturation Theorem]\label{thm:ml}
-Let $q_n(\lambda)$ ($n \ge 0$) denote the $n\times n$ leading principal minor $\det(\lambda I_n - B_{r+1}[1{:}n, 1{:}n])$, obeying $q_0(\lambda)=1$, $q_1(\lambda)=\lambda - 1$, and $q_{n+1}(\lambda) = (\lambda - 1)q_n(\lambda) + n^2 q_{n-1}(\lambda)$. Then:
+Define the sequence of polynomials $q_n(\lambda)$ ($n \ge 0$) by $q_0(\lambda)=1$, $q_1(\lambda)=\lambda - 1$, and $q_{n+1}(\lambda) = (\lambda - 1)q_n(\lambda) + n^2 q_{n-1}(\lambda)$ ($n \ge 1$); for any fixed $r \ge 1$ and $1 \le n \le r$, $q_n(\lambda)$ coincides with the $n\times n$ leading principal minor $\det(\lambda I_n - B_{r+1}[1{:}n, 1{:}n])$. Then:
 \begin{enumerate}
   \item \textbf{Universal Recurrence Bridge:} For every $n \ge 1$ and every $\lambda \in \mathbb{C}$,
   \begin{equation}\label{eq:ml-bridge}
@@ -303,7 +313,7 @@ since the parenthesized expression vanishes identically by the recurrence for $q
   (\lambda + r)q_r + r^2 q_{r-1} \;=\; \bigl((\lambda - 1)q_r + r^2 q_{r-1}\bigr) + (r+1)q_r \;=\; q_{r+1} + (r+1)q_r \;=\; h_{r+1}(\lambda).
 \]
 
-\emph{Part 3.} Induction on $k$ in~\eqref{eq:ml-rec} immediately gives $h_{2k}(-\lambda) = h_{2k}(\lambda)$, $h_{2k+1}(-\lambda) = -h_{2k+1}(\lambda)$, $h_n(0) = 0$ for all $n \ge 1$, and $h'_{2k+1}(0) = (2k)(2k-1)h'_{2k-1}(0) = (2k)! > 0$. Setting $p_n(\lambda) := \det(\lambda I_n - A_n^{\mathrm{Jacobi}})$ where $A_n^{\mathrm{Jacobi}}$ has superdiagonal entries $b_j = \sqrt{j(j-1)}$ ($j=2,\dots,n$) gives $p_0=1$, $p_1=\lambda$, and $p_{n+1}(\lambda) = \lambda p_n(\lambda) + n(n+1) p_{n-1}(\lambda)$. Multiplying by $\lambda$ shows that $r_{n+1}(\lambda) := \lambda p_n(\lambda)$ satisfies $r_1=\lambda$, $r_2=\lambda^2$, and $r_{n+2}(\lambda) = \lambda r_{n+1}(\lambda) + (n+1)n\, r_n(\lambda)$, which is the exact recurrence~\eqref{eq:ml-rec} of $h_{n+1}(\lambda)$. Thus $h_{2k+1}(\lambda) = \lambda p_{2k}(\lambda) = \det(\lambda I_{2k+1} - (0_1 \oplus A_{2k}^{\mathrm{Jacobi}}))$. Since $J_{2k} := -i A_{2k}^{\mathrm{Jacobi}}$ is a symmetric real (or Hermitian) tridiagonal Jacobi matrix with strictly positive off-diagonal entries $\sqrt{j(j-1)} > 0$, classical Sturm--Jacobi theory \cite{Chihara1978} guarantees that all $2k$ eigenvalues of $J_{2k}$ are real and simple, hence come in pairs $\pm\omega_1, \dots, \pm\omega_k$ with $\omega_j > 0$ (none can vanish because $p_{2k}(0) = h'_{2k+1}(0) = (2k)! > 0$). Thus $B_{2k+1}$ and $0_1 \oplus A_{2k}^{\mathrm{Jacobi}}$ share the exact same $2k+1$ distinct eigenvalues $\{0, \pm i\omega_1, \dots, \pm i\omega_k\}$, proving similarity over $\mathbb{C}$ and completing Part~4.
+\emph{Part 3.} Induction on $k$ in~\eqref{eq:ml-rec} immediately gives $h_{2k}(-\lambda) = h_{2k}(\lambda)$, $h_{2k+1}(-\lambda) = -h_{2k+1}(\lambda)$, $h_n(0) = 0$ for all $n \ge 1$, and $h'_{2k+1}(0) = (2k)(2k-1)h'_{2k-1}(0) = (2k)! > 0$. Setting $p_n(\lambda) := \det(\lambda I_n - A_n^{\mathrm{Jacobi}})$ where $A_n^{\mathrm{Jacobi}}$ has superdiagonal entries $b_j = \sqrt{j(j-1)}$ ($j=2,\dots,n$) gives $p_0=1$, $p_1=\lambda$, and $p_{n+1}(\lambda) = \lambda p_n(\lambda) + n(n+1) p_{n-1}(\lambda)$. Multiplying by $\lambda$ shows that $r_{n+1}(\lambda) := \lambda p_n(\lambda)$ satisfies $r_1=\lambda$, $r_2=\lambda^2$, and $r_{n+2}(\lambda) = \lambda r_{n+1}(\lambda) + (n+1)n\, r_n(\lambda)$, which is the exact recurrence~\eqref{eq:ml-rec} of $h_{n+1}(\lambda)$. Thus $h_{2k+1}(\lambda) = \lambda p_{2k}(\lambda) = \det(\lambda I_{2k+1} - (0_1 \oplus A_{2k}^{\mathrm{Jacobi}}))$. Since $A_{2k}^{\mathrm{Jacobi}}$ is real skew-symmetric tridiagonal with positive superdiagonals $b_j = \sqrt{j(j-1)} > 0$, the Hermitian matrix $J_{2k} := -i A_{2k}^{\mathrm{Jacobi}}$ has purely imaginary off-diagonals $\mp i b_j$ and is unitarily similar via $\diag(1, i, i^2, \dots, i^{2k-1})$ to the real symmetric irreducible Jacobi matrix with strictly positive off-diagonals $b_j > 0$. Classical Sturm--Jacobi theory \cite{Chihara1978} therefore guarantees that all $2k$ eigenvalues of $J_{2k}$ are real and simple, hence come in pairs $\pm\omega_1, \dots, \pm\omega_k$ with $\omega_j > 0$ (none can vanish because $p_{2k}(0) = h'_{2k+1}(0) = (2k)! > 0$). Thus $B_{2k+1}$ and $0_1 \oplus A_{2k}^{\mathrm{Jacobi}}$ share the exact same $2k+1$ distinct eigenvalues $\{0, \pm i\omega_1, \dots, \pm i\omega_k\}$, proving similarity over $\mathbb{C}$ and completing Part~4.
 \end{proof}
 
 \begin{table}[t]
@@ -341,7 +351,7 @@ To eliminate all irrational $\sqrt{3}$ factors from the Lie algebra $\suThree$, 
 are strictly skew-Hermitian ($A_p^* = -A_p$, $B_p^* = -B_p$) and traceless, spanning $i\,\suThree$ over $\mathbb{R}$ while keeping every entry inside $\Zomega$.
 
 \begin{theorem}[Kernel-Certified Breaking of the Qubit $\le 2$ Barrier at $N = 3$ and All $N \ge 3$]\label{thm:barrier}
-Define the $N=3$ chiral Weyl--Heisenberg GKSL witness by the positive integer rate vector $\gamma_a = r_a^2$ and integer Hamiltonian coefficient vector $c \in \mathbb{Z}^8$, ordered along the four pairs $(A_p, B_p)$ for $p \in \{(0,1), (1,0), (1,1), (1,2)\}$:
+Define the $N=3$ chiral Weyl--Heisenberg GKSL witness by the positive integer rate vector $\gamma_a = r_a^2$ (ordered lexicographically along the eight Weyl--Heisenberg modes $W_{a_1,a_2}$) and the integer Hamiltonian coefficient vector $c \in \mathbb{Z}^8$ (ordered along the four pairs $(A_p, B_p)$ for $p \in \{(0,1), (1,0), (1,1), (1,2)\}$):
 \begin{equation}\label{eq:witness-params}
   r = (1, 4, 2, 4, 3, 5, 8, 3) \implies \gamma = (1, 16, 4, 16, 9, 25, 64, 9), \qquad
   c = (-7, -1, -2, 0, -1, 2, 3, 8),
@@ -357,7 +367,7 @@ with $iH = \sum_{d=1}^{8} c_d\, E_d \in \Zomega^{3\times 3}$. Let $M_{\mathrm{sy
     \lambda_{\max}(M_{\mathrm{sym}}) \;\ge\; \frac{\langle v, M_{\mathrm{sym}} v\rangle}{\|v\|^2}
     \;=\; \frac{443328}{120 \cdot 61} \;=\; \frac{18472}{305} \;\approx\; 60.563934.
   \end{equation}
-  \item \textbf{Zero-Square-Root $2\times 2$ Sum-of-Squares Lower Eigenvalue Bound ($\lambda_{\min} > -26$):} There exists an explicit lower-triangular 3-digit integer matrix $C_{\mathrm{int}} \in \Zomega^{8\times 8}$ ($\max|C_{\mathrm{int}}| = 976$, scaling $s_C = 192$) such that the exact integer residual
+  \item \textbf{Zero-Square-Root $2\times 2$ Sum-of-Squares Lower Eigenvalue Bound ($\lambda_{\min} > -26$):} For the explicit lower-triangular 3-digit integer matrix $C_{\mathrm{int}} \in \Zomega^{8\times 8}$ tabulated in Appendix~\ref{app:cint} ($\max|C_{\mathrm{int}}| = 976$, scaling $s_C = 192$), the exact integer residual
   \begin{equation}\label{eq:residual}
     R \;:=\; 192^2\bigl(M_{\mathrm{int}} + 120\cdot 26\, I_8\bigr) - 120\, C_{\mathrm{int}} C_{\mathrm{int}}^* \;\in\; \Zomega^{8\times 8}
   \end{equation}
@@ -370,11 +380,18 @@ with $iH = \sum_{d=1}^{8} c_d\, E_d \in \Zomega^{3\times 3}$. Let $M_{\mathrm{sy
   \begin{equation}\label{eq:cert-ratio}
     \Rrat_3^{\mathrm{WH}} \;\ge\; \Rrat(\gamma, H) \;>\; \frac{18472}{305 \cdot 26} \;=\; \frac{9236}{3965} \;\approx\; 2.329382 \;>\; 2.
   \end{equation}
-  (Numerically at 35-digit precision, $\lambda_{\min} \approx -25.704969$, $\lambda_{\max} \approx +61.158694$, giving exact witness ratio $2.379256$, while continuous optimization over $N=3$ chiral Weyl--Heisenberg reaches $\approx 2.550223$.)
-  \item \textbf{Universal Lifting to All $N \ge 3$:} For every $N \ge 3$, embedding $H_N = H \oplus 0_{N-3} \in \suN$, completing the rescaled internal basis $\{\sqrt{N/3}\,(W_a \oplus 0_{N-3})\}_{a=1}^{8}$ to an orthonormal basis of $\slN$, and setting all $N^2-9$ external rates equal ($\gamma_{\mathrm{ext}} \equiv \gamma_0 > 0$) yields $\Mcoh^{(N)} = M_{\mathrm{sym}} \oplus 0_{N^2-9}$ identically, proving
-  \begin{equation}\label{eq:all-N}
-    \Rrat_N^{\max} \;\ge\; \frac{9236}{3965} \;>\; 2 \qquad \text{for every } N \ge 3.
-  \end{equation}
+  (At 35-digit precision, $\lambda_{\min} \approx -25.704969$ and $\lambda_{\max} \approx +61.158694$, giving exact witness ratio $2.379256$; exploratory numerical optimization in \leanid{scripts/\allowbreak explore\ub wh\ub optima.py} reaches $\approx 2.550223$ for $N=3$ and $\approx 2.903130$ for $N=4$ chiral Weyl--Heisenberg.)
+  \item \textbf{Infinite Weyl--Heisenberg Subgroup Lifting ($N = 3k$, $3 \nmid k$) and Universal Orthonormal-Basis Lifting ($N \ge 3$):}
+  \begin{enumerate}
+    \item[(a)] For every $N = 3k$ with $3 \nmid k$ ($N = 3, 6, 12, 15, \dots$), restricting the Hamiltonian to the closed 8-mode Weyl--Heisenberg subgroup $\mathcal{H}_{3,k} := \{W_{k a_1, k a_2}^{(N)} : (a_1, a_2) \in \mathbb{Z}_3^2 \setminus \{(0,0)\}\}$ and setting all external Weyl--Heisenberg rates equal ($\gamma_{\mathrm{ext}} \equiv \gamma_0 > 0$) yields a unitary/conjugate-isomorphic copy of $M_{\mathrm{sym}} \oplus 0_{N^2-9}$, proving strictly inside the Weyl--Heisenberg family that
+    \begin{equation}\label{eq:wh-3k}
+      \Rrat_{3k}^{\mathrm{WH}} \;\ge\; \frac{9236}{3965} \;>\; 2 \qquad \text{for every } k \ge 1 \text{ with } 3 \nmid k.
+    \end{equation}
+    \item[(b)] For \emph{every} $N \ge 3$, embedding $H_N = H \oplus 0_{N-3} \in \suN$, completing the rescaled internal basis $\{\sqrt{N/3}\,(W_a \oplus 0_{N-3})\}_{a=1}^{8}$ to a block-adapted orthonormal basis of $\slN$, and setting all $N^2-9$ external rates equal ($\gamma_{\mathrm{ext}} \equiv \gamma_0 > 0$) yields $\Mcoh^{(N)} = M_{\mathrm{sym}} \oplus 0_{N^2-9}$ identically, proving
+    \begin{equation}\label{eq:all-N}
+      \Rrat_N^{\max} \;\ge\; \frac{9236}{3965} \;>\; 2 \qquad \text{for every } N \ge 3.
+    \end{equation}
+  \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
@@ -397,7 +414,9 @@ where each $2\times 2$ Hermitian block is $Q_{ij}(x_i, x_j) := d_i |x_i|^2 + 14\
 \end{equation}
 Because $d_i > 0$ and $d_i d_j > 49 N(R_{ij})$ for every $0 \le i < j \le 7$ (verified in Lean~4, \leanid{weyl\ub heisenberg\ub n3\ub barrier\ub breaking}), every block $Q_{ij}(x_i, x_j) \ge 0$. Moreover, if $x_j \neq 0$ for some $j \ge 1$ then $Q_{0j}(x_0, x_j) > 0$, while if $x_1=\dots=x_7=0$ and $x_0 \neq 0$ then $Q_{01}(x_0, 0) = d_0|x_0|^2 > 0$. Hence $\langle x, (M_{\mathrm{sym}} + 26 I_8)x\rangle > 0$ for all $x \neq 0$, establishing $\lambda_{\min}(M_{\mathrm{sym}}) > -26$ and~\eqref{eq:cert-ratio} ($9236 > 7930 = 2 \cdot 3965$).
 
-For Part~4, any orthonormal complement $\{E_b\}_{b=9}^{N^2-1}$ of $\mathfrak{sl}_3 \oplus 0_{N-3}$ in $\slN$ is spanned by block-diagonal generators commuting with $H_N = H \oplus 0_{N-3}$ and off-block generators $E_{j,k}$ ($j < 3 \le k$ or $k < 3 \le j$). Since $H_N$ maps the internal subspace $\mathbb{C}^3 \oplus 0$ into itself and annihilates $0 \oplus \mathbb{C}^{N-3}$, $[iH_N, L_a] \in \mathfrak{sl}_3 \oplus 0_{N-3}$ for every internal $L_a$, so $\alpha_{a,b} = 0$ whenever $a$ is internal and $b$ is external (and by skew-Hermiticity, $\alpha_{b,a} = 0$). Meanwhile, setting $\gamma_b = \gamma_0$ for all external $b$ makes $S_{b,c} = 0$ on the entire external block. Hence every entry of $\Mcoh^{(N)}$ outside the $8\times 8$ internal block vanishes identically, giving $\Mcoh^{(N)} = M_{\mathrm{sym}} \oplus 0_{N^2-9}$ and~\eqref{eq:all-N}.
+For Part~4(a), let $N = 3k$ with $3 \nmid k$ and let $\zeta_N = e^{2\pi i/N}$, so $Z_N X_N = \zeta_N X_N Z_N$ and $X_N^k Z_N^k = \zeta_N^{-k^2} Z_N^k X_N^k$. Since $\zeta_N^{k^2} = e^{2\pi i k/3} = \omega^{k \bmod 3}$ with $k \equiv \pm 1 \pmod 3$, the 8 subgroup operators $W_{ka_1, ka_2}^{(N)} = X_N^{ka_1} Z_N^{ka_2}$ satisfy the exact $N=3$ Weyl--Heisenberg multiplication table (identical for $k \equiv 1 \pmod 3$, and complex-conjugate for $k \equiv 2 \pmod 3$, which sends $\Mcoh \mapsto \overline{\Mcoh}$ and preserves its real spectrum). Moreover, for any external index $e \notin k\mathbb{Z}_N^2$ and any subgroup index $kp$, $e + kp \notin k\mathbb{Z}_N^2$, so $[W_{kp}^{(N)}, W_e^{(N)}]$ is orthogonal to $\operatorname{span}(\mathcal{H}_{3,k})$, giving $\alpha_{\mathrm{int},\mathrm{ext}} = \alpha_{\mathrm{ext},\mathrm{int}} = 0$. Setting $\gamma_{\mathrm{ext}} \equiv \gamma_0$ kills the external-external block ($S_{\mathrm{ext},\mathrm{ext}} = 0$), yielding~\eqref{eq:wh-3k}.
+
+For Part~4(b), any orthonormal complement $\{E_b\}_{b=9}^{N^2-1}$ of $\mathfrak{sl}_3 \oplus 0_{N-3}$ in $\slN$ is spanned by block-diagonal generators commuting with $H_N = H \oplus 0_{N-3}$ and off-block generators $E_{j,k}$ ($j < 3 \le k$ or $k < 3 \le j$). Since $H_N$ maps the internal subspace $\mathbb{C}^3 \oplus 0$ into itself and annihilates $0 \oplus \mathbb{C}^{N-3}$, $[iH_N, L_a] \in \mathfrak{sl}_3 \oplus 0_{N-3}$ for every internal $L_a$, so $\alpha_{a,b} = 0$ whenever $a$ is internal and $b$ is external (and by skew-Hermiticity, $\alpha_{b,a} = 0$). Meanwhile, setting $\gamma_b = \gamma_0$ for all external $b$ makes $S_{b,c} = 0$ on the entire external block. Hence every entry of $\Mcoh^{(N)}$ outside the $8\times 8$ internal block vanishes identically, giving $\Mcoh^{(N)} = M_{\mathrm{sym}} \oplus 0_{N^2-9}$ and~\eqref{eq:all-N}.
 \end{proof}
 
 \begin{figure}[t]
@@ -457,12 +476,12 @@ For Part~4, any orthonormal complement $\{E_b\}_{b=9}^{N^2-1}$ of $\mathfrak{sl}
 \addplot[thick, purple!80!black, dashed, mark=triangle*, mark size=2.3pt] coordinates {
   (2,2) (3,4) (4,6) (5,8) (6,10) (7,12)
 };
-\addlegendentry{Rank-1 ceiling $2(N-1)$}
+\addlegendentry{Projector ceiling $2(N-1)$}
 
 \addplot[thick, green!55!black, mark=*, mark size=2.0pt] coordinates {
   (2,2.00000) (3,2.32938) (4,2.32938) (5,2.32938) (6,2.32938) (7,2.32938)
 };
-\addlegendentry{Certified lower bound ($N \ge 3$)}
+\addlegendentry{Certified $\Rrat_N^{\max}$ bound ($N \ge 3$)}
 
 \addplot[domain=1.8:7.2, samples=2, red!75!black, dotted, thick] {2.0};
 \addlegendentry{Qubit barrier $\Rrat = 2$}
@@ -470,7 +489,7 @@ For Part~4, any orthonormal complement $\{E_b\}_{b=9}^{N^2-1}$ of $\mathfrak{sl}
 \end{tikzpicture}
 \caption{\textbf{Chiral curvature rectification across dimensions.}
 (A) Normalized eigenvalues $\lambda_j / |\lambda_{\min}|$ of the kernel-certified $N=3$ Weyl--Heisenberg witness (Theorem~\ref{thm:barrier}), strictly surpassing both the monochromatic $C_3$ ceiling $(1+\sqrt{3})/2 \approx 1.366$ (Theorem~\ref{thm:c3}) and the qubit Pauli barrier $\Rrat_2 = 2$ \cite{Eriksson2026QubitChiral}, with exact rational certificate $9236/3965 \approx 2.3294$.
-(B) Dimension scaling of the universal Sylvester--Cartan ceiling $N^2-N$ (Theorem~\ref{thm:sylvester}, saturated by the Mittag-Leffler tridiagonal family $B_{N^2-N+1}$ of Theorem~\ref{thm:ml}), the linear rank-1 ceiling $2(N-1)$, and the lifted kernel-certified lower bound $9236/3965 > 2$ for all $N \ge 3$. Coordinates generated at 35-digit precision by \texttt{scripts/compute\_fig1\_coords.py}.}\label{fig:main}
+(B) Dimension scaling of the universal Sylvester--Cartan ceiling $N^2-N$ (Theorem~\ref{thm:sylvester}, saturated over general similarities by the Mittag-Leffler tridiagonal family $B_{N^2-N+1}$ of Theorem~\ref{thm:ml}), the linear projector-type ceiling $2(N-1)$, and the lifted kernel-certified lower bound $\Rrat_N^{\max} \ge 9236/3965 > 2$ for all $N \ge 3$ (and $\Rrat_{3k}^{\mathrm{WH}} \ge 9236/3965 > 2$ for $3 \nmid k$). Coordinates generated at 35-digit precision by \texttt{scripts/compute\_fig1\_coords.py}.}\label{fig:main}
 \end{figure}
 
 \section{Monochromatic \texorpdfstring{$C_3$}{C3} Hyperbolic--Vandermonde Rigidity}\label{sec:c3}
@@ -478,25 +497,25 @@ For Part~4, any orthonormal complement $\{E_b\}_{b=9}^{N^2-1}$ of $\mathfrak{sl}
 Why did our witness in Theorem~\ref{thm:barrier} require multiple non-commuting Weyl--Heisenberg modes? The next theorem proves that \emph{no} single-mode (monochromatic) drive in $N=3$ can ever reach $\Rrat = 2$---in fact, it is strictly trapped below $(1+\sqrt{3})/2 \approx 1.3660$.
 
 \begin{theorem}[Hyperbolic--Vandermonde Rigidity for Monochromatic $C_3$ Drives]\label{thm:c3}
-Let $N = 3$ and consider any single-mode Weyl--Heisenberg Hamiltonian $H = e^{i\phi} W_d + e^{-i\phi} W_{-d}$ ($d \in \mathbb{Z}_3^2 \setminus \{(0,0)\}$, $\phi \in \mathbb{R}$) with arbitrary strictly positive rates $\gamma \in \mathbb{R}_{>0}^{8}$. Then:
+Let $N = 3$ and consider any single-mode Hermitian Weyl--Heisenberg Hamiltonian $H = e^{i\phi} W_d + e^{-i\phi} W_d^*$ ($d \in \mathbb{Z}_3^2 \setminus \{(0,0)\}$, $\phi \in \mathbb{R}$, where $W_{a_1,a_2}^* = \omega^{a_1 a_2} W_{-a_1,-a_2}$) with arbitrary strictly positive rates $\gamma \in \mathbb{R}_{>0}^{8}$. Then:
 \begin{enumerate}
-  \item $\Mcoh(\gamma, H)$ decomposes orthogonally into two zero modes (along $\{W_d, W_{-d}\}$) and two decoupled $3\times 3$ cyclic $C_3$ coset blocks, each unitarily equivalent to a real traceless $3\times 3$ Hermitian matrix whose off-diagonal magnitudes are proportional to the three hyperbolic rate differences $X = v(u^2 - 1)$, $Y = u(v^2 - 1)$, $W = u^2 v^2 - 1$ for ordered square-root rate ratios $u = r_2/r_1 \ge 1$ and $v = r_3/r_2 \ge 1$.
+  \item $\Mcoh(\gamma, H)$ decomposes orthogonally into two zero modes (along $\{W_d, W_{-d}\}$) and two decoupled $3\times 3$ cyclic $C_3$ coset blocks $M_+ \oplus M_-$, each unitarily equivalent to a real traceless $3\times 3$ Hermitian matrix whose off-diagonal magnitudes are proportional to the three hyperbolic rate differences $X = v(u^2 - 1)$, $Y = u(v^2 - 1)$, $W = u^2 v^2 - 1$ for ordered square-root rate ratios $u = r_2/r_1 \ge 1$ and $v = r_3/r_2 \ge 1$.
   \item For all $u, v \ge 1$, the quantities $X, Y, W$ obey the exact hyperbolic--Vandermonde inequality
   \begin{equation}\label{eq:hv-ineq}
     W - (X + Y) = (u - 1)(v - 1)(u v - 1) \ge 0, \qquad
     (X^2 + Y^2 + W^2)^3 \;\ge\; 54\, X^2 Y^2 W^2,
   \end{equation}
   with asymptotic saturation $(X^2+Y^2+W^2)^3 / (X^2 Y^2 W^2) \to 54$ along $u = v \to 1^+$.
-  \item Consequently, the asymptotic chiral rectification ratio of every monochromatic $N=3$ Weyl--Heisenberg drive obeys the sharp ceiling
+  \item Consequently, the asymptotic chiral rectification ratio of every monochromatic Hermitian $N=3$ Weyl--Heisenberg drive obeys the sharp ceiling
   \begin{equation}\label{eq:c3-ceiling}
-    \Rrat_3^{\mathrm{mono}} \;=\; \sup_{\gamma, \phi, d} \Rrat(\gamma, e^{i\phi} W_d + e^{-i\phi} W_{-d})
+    \Rrat_3^{\mathrm{mono}} \;=\; \sup_{\gamma, \phi, d} \Rrat(\gamma, e^{i\phi} W_d + e^{-i\phi} W_d^*)
     \;=\; \frac{1 + \sqrt{3}}{2} \;\approx\; 1.366025 \;<\; 2.
   \end{equation}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Because $W_d W_a = \omega^{\langle d, a\rangle_{\mathrm{sp}}} W_a W_d$ (symplectic inner product $\langle d, a\rangle_{\mathrm{sp}} = d_1 a_2 - d_2 a_1 \pmod 3$), the adjoint action $\ad_{iH}$ annihilates $\{W_d, W_{-d}\}$ and acts independently on the two 3-element cosets $\mathcal{C}_{\pm} = \{a \in \mathbb{Z}_3^2 : \langle d, a\rangle_{\mathrm{sp}} = \pm 1\}$. On a coset with ordered rate square-roots $r_1 \le r_2 \le r_3$ ($u = r_2/r_1 \ge 1$, $v = r_3/r_2 \ge 1$), the three rate-asymmetry factors are $S_{21} = \frac{u^2-1}{2u}$, $S_{32} = \frac{v^2-1}{2v}$, and $S_{31} = \frac{u^2v^2-1}{2uv}$. Clearing the common denominator $2uv$ yields $(X, Y, W) = (v(u^2-1), u(v^2-1), u^2 v^2 - 1)$ with $W - (X+Y) = (u-1)(v-1)(uv-1) \ge 0$.
+Because $Z X = \omega X Z$ (so $X Z = \omega^2 Z X$), the Weyl--Heisenberg operators obey the commutation relation $W_d W_a = \omega^{d_2 a_1 - d_1 a_2} W_a W_d = \omega^{-\langle d, a\rangle_{\mathrm{sp}}} W_a W_d$, where $\langle d, a\rangle_{\mathrm{sp}} := d_1 a_2 - d_2 a_1 \pmod 3$, and $W_d^* = \omega^{d_1 d_2} W_{-d}$ lies in the same cyclic subgroup. Hence $\ad_{iH}$ annihilates $\{W_d, W_{-d}\}$ and acts independently on the two 3-element cosets $\mathcal{C}_{\pm} = \{a \in \mathbb{Z}_3^2 : \langle d, a\rangle_{\mathrm{sp}} = \pm 1\}$, yielding the orthogonal block sum $\Mcoh(\gamma, H) = M_+ \oplus M_- \oplus 0_2$. On either coset with ordered rate square-roots $r_1 \le r_2 \le r_3$ ($u = r_2/r_1 \ge 1$, $v = r_3/r_2 \ge 1$), the three rate-asymmetry factors are $S_{21} = \frac{u^2-1}{2u}$, $S_{32} = \frac{v^2-1}{2v}$, and $S_{31} = \frac{u^2v^2-1}{2uv}$. Clearing the common denominator $2uv$ yields $(X, Y, W) = (v(u^2-1), u(v^2-1), u^2 v^2 - 1)$ with $W - (X+Y) = (u-1)(v-1)(uv-1) \ge 0$.
 
 Setting $s := X + Y \le W$, we obtain three elementary inequalities (Lean~4 Theorem~\leanid{c3\ub monochromatic\ub hyperbolic\ub vandermonde}):
 \begin{align*}
@@ -514,7 +533,7 @@ Ordering the real roots $r_1 \le r_2 \le r_3$ with $r_1+r_2+r_3=0$, $r_1 < 0 < r
 \[
   2(t+1)^3 - 27 t^2 \;=\; (1 - 2t)\bigl(-t^2 + 10t + 2\bigr),
 \]
-and the strict positivity $-t^2 + 10t + 2 = t(10-t)+2 \ge 2 > 0$ on $t \in [0, 2]$, we conclude $2t \le 1$, i.e., $(2\rho - 1)^2 \le 3$, hence $\rho \le (1+\sqrt{3})/2$. Saturation occurs as $u = v \to 1^+$ on $w^3 - 6w - 4 = (w+2)(w^2 - 2w - 2) = 0$ with roots $-2$ and $1 \pm \sqrt{3}$, giving ratio $(1+\sqrt{3})/2$.
+and the strict positivity $-t^2 + 10t + 2 = t(10-t)+2 \ge 2 > 0$ on $t \in [0, 2]$, we conclude $2t \le 1$, i.e., $(2\rho - 1)^2 \le 3$, hence $\rho \le \rho_0 := (1+\sqrt{3})/2$ on each individual coset block $M_\pm$. Finally, for the orthogonal direct sum $\Mcoh = M_+ \oplus M_- \oplus 0_2$, let $(-a_+, b_+)$ and $(-a_-, b_-)$ ($a_\pm, b_\pm \ge 0$) denote the extreme eigenvalues of $M_+$ and $M_-$. Since $b_\pm \le \rho_0 a_\pm$ and $a_\pm \le \rho_0 b_\pm$, taking maxima immediately yields $\lambda_{\max}(\Mcoh) = \max(b_+, b_-) \le \rho_0 \max(a_+, a_-) = \rho_0 |\lambda_{\min}(\Mcoh)|$ and symmetrically $|\lambda_{\min}(\Mcoh)| \le \rho_0 \lambda_{\max}(\Mcoh)$, so $\Rrat(\gamma, H) \le \rho_0$. Saturation is attained by setting all three rates on $\mathcal{C}_-$ equal (so $M_- = 0$) while taking $u = v \to 1^+$ on $\mathcal{C}_+$ with maximal phase alignment on $w^3 - 6w - 4 = (w+2)(w^2 - 2w - 2) = 0$ (roots $-2$ and $1 \pm \sqrt{3}$), giving ratio $(1+\sqrt{3})/2$.
 \end{proof}
 
 \section{Cubic Trace Conservation, Immunity, and Open Frontier}\label{sec:cubic}
@@ -540,7 +559,7 @@ Expanding $\Tr((\Mcoh + K_{\mathrm{coh}})^3)$ by cyclicity into $\Tr(\Mcoh^3) + 
 \end{proof}
 
 \begin{remark}[Complete vs.\ Scalar Curvature Separation and Detailed-Balance Frontier]
-In our $N=3$ witness (Theorem~\ref{thm:barrier}), the cubic trace invariant evaluates exactly to $\Tr((120\,\Mcoh)^3) = -3\Tr((120\,\Mcoh)(120\,K_{\mathrm{coh}})^2) > 0$, directly reflecting the right-skewed spectrum responsible for $\Rrat > 2$. Notice also that our witness breaks detailed balance ($\gamma_a \neq \gamma_{-a}$, e.g., $\gamma_{(0,1)}=1 \neq 16=\gamma_{(0,2)}$). Across extensive multi-start continuous searches (30 random seeds) restricting $N=3$ Weyl--Heisenberg rates to the detailed-balance subspace $\gamma_a = \gamma_{-a}$ (leaving only 4 independent rates), the maximum observed ratio was $\approx 1.9686 < 2$. This motivates a sharp open problem for future work:
+In our $N=3$ witness (Theorem~\ref{thm:barrier}), the cubic trace invariant evaluates exactly to $\Tr((120\,\Mcoh)^3) = -3\Tr((120\,\Mcoh)(120\,K_{\mathrm{coh}})^2) > 0$, directly reflecting the right-skewed spectrum responsible for $\Rrat > 2$. Notice also that our witness breaks detailed balance ($\gamma_a \neq \gamma_{-a}$, e.g., $\gamma_{(0,1)}=1 \neq 16=\gamma_{(0,2)}$). In exploratory multi-start continuous searches (30 random seeds, reproducible via \leanid{scripts/\allowbreak explore\ub wh\ub optima.py}) restricting $N=3$ Weyl--Heisenberg rates to the detailed-balance subspace $\gamma_a = \gamma_{-a}$ (leaving only 4 independent rates), the maximum observed ratio remained below $2$ ($\approx 1.9686$). This motivates a sharp open problem for future work:
 \end{remark}
 
 \begin{conjecture}[Detailed-Balance Qubit-Ceiling Persistence at $N=3$]\label{conj:db}
@@ -551,32 +570,62 @@ For every $N=3$ Weyl--Heisenberg quantum Markov semigroup satisfying detailed ba
 
 All results in this manuscript are verified through a two-tier independent certification pipeline with zero floating-point arithmetic in any proof step:
 \begin{enumerate}
-  \item \textbf{Standalone Lean 4.36.0 Formalization:} File \leanid{lean/\allowbreak ChiralCurvatureRectification.lean} contains 18 standalone theorems compiled with zero Mathlib dependencies, \leanid{-DwarningAsError=true}, zero \leanid{sorry}, and zero \leanid{native\ub decide}. Every theorem is programmatically audited in \leanid{lean/\allowbreak AuditAxioms.lean}, depending exclusively on Lean's core foundational axioms (\leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound}, or empty axiom set for kernel-decided $\Zomega$ identities). Table~\ref{tab:lean} maps each manuscript theorem to its Lean~4 formalizations.
-  \item \textbf{AST-Audited Zero-Float Symbolic Suite (\leanid{scripts/verify\ub zero\ub float.py}):} Verified by \leanid{pytest} (\leanid{tests/test\ub chiral\ub rectification.py}) with a strict Python AST gate forbidding all floating-point literals, numeric \leanid{/} division, and numerical libraries. The suite independently verifies the full $6\times 6$ ($N=2$) and $24\times 24$ ($N=3$, all 64 basis pairs) exact Choi pencil equalities in $\Qomega$, exact Sturm real-root isolation of the Mittag-Leffler polynomials for $k=1,\dots,6$, exact $\Qomega$ $LDL^*$ pivot positivity of $M_{\mathrm{sym}} + 26 I_8$, the $\suThree \hookrightarrow \suN$ embedding at $N=4$, and the exact cubic trace conservation identity on both families. Figure~1 coordinates are generated separately at 35-digit precision by \leanid{scripts/compute\ub fig1\ub coords.py}.
+  \item \textbf{Standalone Lean 4.36.0 Formalization:} File \leanid{lean/\allowbreak ChiralCurvatureRectification.lean} contains 18 standalone theorems compiled with zero Mathlib dependencies, \leanid{-DwarningAsError=true}, zero \leanid{sorry}, and zero \leanid{native\ub decide}. Every theorem is programmatically audited in \leanid{lean/\allowbreak AuditAxioms.lean}, depending exclusively on Lean's core foundational axioms (\leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound}, or a strict subset). Table~\ref{tab:lean} transparently distinguishes \emph{fully mechanized} theorems (the all-$n$ Mittag-Leffler recurrence bridge, characteristic polynomial, parity, and simple zero derivative; and the complete $N=3$ $\Zomega$ witness construction, Rayleigh quotient, $2\times 2$ SOS identity, and 28-pair dominance certificate) from \emph{extracted algebraic/combinatorial core lemmas} supporting the analytical proofs of Theorems~\ref{thm:master}, \ref{thm:sylvester}, \ref{thm:ml} (Part~3 for $k=1,\dots,4$), \ref{thm:barrier} (Part~4), \ref{thm:c3}, and \ref{thm:cubic}.
+  \item \textbf{AST-Audited Zero-Float Symbolic Suite (\leanid{scripts/\allowbreak verify\ub zero\ub float.py}):} Verified by \leanid{pytest} (\leanid{tests/\allowbreak test\ub chiral\ub rectification.py}) with a strict Python AST gate forbidding all floating-point literals, numeric \leanid{/} division, and numerical libraries. The suite independently verifies the full $6\times 6$ ($N=2$) and $24\times 24$ ($N=3$, all 64 basis pairs) exact Choi pencil equalities in $\Qomega$, exact Sturm real-root isolation of the Mittag-Leffler polynomials for $k=1,\dots,6$, exact $\Qomega$ $LDL^*$ pivot positivity of $M_{\mathrm{sym}} + 26 I_8$, the $\suThree \hookrightarrow \suN$ embedding at $N=4$, the exact $N=6$ Weyl--Heisenberg subgroup closure, and the cubic trace conservation identity on both families. Figure~1 coordinates are generated separately at 35-digit precision by \leanid{scripts/\allowbreak compute\ub fig1\ub coords.py}, and exploratory continuous optimization runs are segregated in \leanid{scripts/\allowbreak explore\ub wh\ub optima.py}.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{One-to-one mapping between manuscript results and the 18 audited standalone Lean 4.36.0 theorems in \leanid{lean/ChiralCurvatureRectification.lean}.}\label{tab:lean}
+\caption{Transparent scope mapping between manuscript results and the 18 audited standalone Lean 4.36.0 theorems in \leanid{lean/\allowbreak ChiralCurvatureRectification.lean}, distinguishing fully mechanized theorems from extracted algebraic core lemmas.}\label{tab:lean}
 \small
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{8.6cm}@{}}
 \toprule
-Manuscript Result & Audited Lean 4.36.0 Theorems (\leanid{AuditAxioms.lean}) \\
+Manuscript Result & Scope & Audited Lean 4.36.0 Theorems (\leanid{AuditAxioms.lean}) \\
 \midrule
-Theorem~\ref{thm:master} (Master) & \leanid{zomega\ub norm\ub mul}, \leanid{hadamard\ub sinh\ub antisymmetry}, \leanid{qubit\ub cubic\ub master\ub reduction} \\
-Theorem~\ref{thm:sylvester} (Sylvester) & \leanid{sylvester\ub cartan\ub trace\ub ceiling}, \leanid{adjoint\ub rank\ub multiplicity\ub bound} \\
-Theorem~\ref{thm:ml} (Mittag-Leffler) & \leanid{mittag\ub leffler\ub bridge\ub all\ub n}, \leanid{mittag\ub leffler\ub tridiagonal\ub charpoly\ub all\ub r}, \leanid{mittag\ub leffler\ub odd\ub parity\ub all\ub k}, \leanid{mittag\ub leffler\ub zero\ub derivative\ub all\ub k}, \leanid{mittag\ub leffler\ub jacobi\ub positivity\ub all\ub k} \\
-Theorem~\ref{thm:barrier} ($N \ge 3$ Barrier) & \leanid{weyl\ub heisenberg\ub n3\ub witness\ub construction}, \leanid{weyl\ub heisenberg\ub n3\ub rayleigh\ub lower\ub bound}, \leanid{hermitian\ub 2x2\ub sos\ub identity}, \leanid{weyl\ub heisenberg\ub n3\ub barrier\ub breaking}, \leanid{block\ub embedding\ub all\ub N\ub ge\ub 3} \\
-Theorem~\ref{thm:c3} ($C_3$ Rigidity) & \leanid{c3\ub monochromatic\ub hyperbolic\ub vandermonde}, \leanid{c3\ub monochromatic\ub ceiling\ub sharp} \\
-Theorem~\ref{thm:cubic} (Cubic Law) & \leanid{cubic\ub trace\ub conservation\ub law} \\
+Theorem~\ref{thm:master} & Core lemmas & \leanid{zomega\ub norm\ub mul}, \leanid{hadamard\ub sinh\ub antisymmetry}, \leanid{qubit\ub cubic\ub master\ub reduction} \\
+Theorem~\ref{thm:sylvester} & Core lemmas & \leanid{sylvester\ub cartan\ub trace\ub ceiling} ($\mathbb{Z}$-lists), \leanid{adjoint\ub rank\ub multiplicity\ub bound} \\
+Theorem~\ref{thm:ml} (1--2) & Full all-$n,k$ & \leanid{mittag\ub leffler\ub bridge\ub all\ub n}, \leanid{mittag\ub leffler\ub tridiagonal\ub charpoly\ub all\ub r}, \leanid{mittag\ub leffler\ub odd\ub parity\ub all\ub k}, \leanid{mittag\ub leffler\ub zero\ub derivative\ub all\ub k} \\
+Theorem~\ref{thm:ml} (3) & $k=1..4$ + pos. & \leanid{mittag\ub leffler\ub jacobi\ub positivity\ub all\ub k} \\
+Theorem~\ref{thm:barrier} (1--3) & Full kernel & \leanid{weyl\ub heisenberg\ub n3\ub witness\ub construction}, \leanid{weyl\ub heisenberg\ub n3\ub rayleigh\ub lower\ub bound}, \leanid{hermitian\ub 2x2\ub sos\ub identity}, \leanid{weyl\ub heisenberg\ub n3\ub barrier\ub breaking} \\
+Theorem~\ref{thm:barrier} (4) & Core lemma & \leanid{block\ub embedding\ub all\ub N\ub ge\ub 3} \\
+Theorem~\ref{thm:c3} & $\mathbb{Z}/\mathbb{Q}$ core & \leanid{c3\ub monochromatic\ub hyperbolic\ub vandermonde}, \leanid{c3\ub monochromatic\ub ceiling\ub sharp} \\
+Theorem~\ref{thm:cubic} & Scalar core & \leanid{cubic\ub trace\ub conservation\ub law} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Honest Scope Boundary and AI Disclosure.}
-Our upper bound $\Rrat(\gamma, H) \le N^2 - N$ (Theorem~\ref{thm:sylvester}) is saturated in the general similarity class by Theorem~\ref{thm:ml}, whereas the exact supremum over \emph{diagonally} similar adjoint operators $D_\gamma \ad_{iH} D_\gamma^{-1}$ for $N=3$ lies in $[9236/3965, 6]$ (numerically $\approx 2.5502$ for chiral Weyl--Heisenberg) and remains open (Conjecture~\ref{conj:db}). All results, proofs, symbolic scripts, and Lean 4 formalizations were developed by the author in collaboration with Google Antigravity, with every mathematical claim verified independently by the Lean 4.36.0 kernel and exact zero-float symbolic computation.
+Our upper bound $\Rrat(\gamma, H) \le N^2 - N$ (Theorem~\ref{thm:sylvester}) is saturated in the general similarity class by Theorem~\ref{thm:ml}, whereas the exact supremum over \emph{diagonally} similar adjoint operators $D_\gamma \ad_{iH} D_\gamma^{-1}$ for $N=3$ lies in $[9236/3965, 6]$ (exploratory chiral Weyl--Heisenberg optimum $\approx 2.5502$) and remains open (Conjecture~\ref{conj:db}). Likewise, Theorem~\ref{thm:barrier} proves $\Rrat_N^{\mathrm{WH}} \ge 9236/3965 > 2$ for the infinite Weyl--Heisenberg subgroup family $N = 3k$ ($3 \nmid k$) and $\Rrat_N^{\max} \ge 9236/3965 > 2$ over general orthonormal bases for all $N \ge 3$, while certifying $\Rrat_N^{\mathrm{WH}} > 2$ rigorously for general $N \ge 4$ with $3 \nmid N$ remains open (exploratory $N=4$ Weyl--Heisenberg reaches $\approx 2.9031$). All results, proofs, symbolic scripts, and Lean~4 formalizations were developed by the author in collaboration with Google Antigravity, with every mechanized theorem and symbolic certificate verified independently by the Lean 4.36.0 kernel and exact zero-float symbolic computation.
 
+\appendix
+\section{Exact 3-Digit Integer Cholesky Certificate \texorpdfstring{$C_{\mathrm{int}}$}{C\_int}}\label{app:cint}
+
+For complete self-containment of Theorem~\ref{thm:barrier} (Part~2), Table~\ref{tab:cint} lists all nonzero entries of the lower-triangular integer matrix $C_{\mathrm{int}} \in \Zomega^{8\times 8}$ ($s_C = 192$, $\max|C_{\mathrm{int}}| = 976$), where each entry $(a, b)$ denotes $a + b\omega \in \Zomega$.
+
+\begin{table}[h!]
+\centering
+\caption{Exact lower-triangular 3-digit integer Cholesky factor $C_{\mathrm{int}} \in \Zomega^{8\times 8}$ certifying $M_{\mathrm{sym}} + 26 I_8 > 0$ via~\eqref{eq:residual}--\eqref{eq:2x2-dom}. Entries $(a,b)$ represent $a+b\omega$; upper-triangular entries are zero.}\label{tab:cint}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Row & Col 0 & Col 1 & Col 2 & Col 3 & Col 4 & Col 5 & Col 6 & Col 7 \\
+\midrule
+0 & $(976, 0)$ & & & & & & & \\
+1 & $(0, 0)$ & $(976, 0)$ & & & & & & \\
+2 & $(-453, 28)$ & $(141, 28)$ & $(847, 0)$ & & & & & \\
+3 & $(0, -425)$ & $(0, 0)$ & $(-51, 426)$ & $(753, 0)$ & & & & \\
+4 & $(-202, -252)$ & $(66, 66)$ & $(282, 212)$ & $(59, 2)$ & $(910, 0)$ & & & \\
+5 & $(-362, 91)$ & $(-144, -8)$ & $(-189, 33)$ & $(-70, -77)$ & $(35, 147)$ & $(834, 0)$ & & \\
+6 & $(-892, -892)$ & $(-141, -113)$ & $(-128, -85)$ & $(-33, 205)$ & $(-158, 30)$ & $(-19, -62)$ & $(211, 0)$ & \\
+7 & $(-51, 805)$ & $(0, 66)$ & $(-76, 110)$ & $(373, -7)$ & $(178, 137)$ & $(-190, -150)$ & $(25, -114)$ & $(130, 0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\footnotesize
 \bibliographystyle{plain}
 \bibliography{references}
+}
 
 \end{document}

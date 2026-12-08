@@ -70,6 +70,7 @@ def test_theorem_4_witness_and_embedding() -> None:
     assert res["sos_min_pair_margin"] == 36910701504
     assert res["ldl_all_8_pivots_positive"] is True
     assert res["su3_into_su4_block_exact"] is True
+    assert res["wh_n6_subgroup_exact"] is True
 
 
 def test_theorem_5_c3_rigidity() -> None:

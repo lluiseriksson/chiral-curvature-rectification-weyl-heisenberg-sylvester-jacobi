@@ -1,4 +1,4 @@
-# Chiral Curvature Rectification in $N \ge 3$ Weyl–Heisenberg Quantum Markov Semigroups
+# Chiral Curvature Rectification in $N \ge 3$ Driven Quantum Markov Semigroups
 
 **Universal Hadamard–Adjoint Reduction, Sylvester–Cartan Inertia Ceilings, Mittag-Leffler Exact Saturation, and Kernel-Certified Breaking of the Qubit Barrier**
 

@@ -736,21 +736,12 @@ theorem c3_monochromatic_ceiling_sharp (p q : Int) (hq : q > 0) (hp1 : q ≤ p) 
     `Re Tr((M + K)^3) = Tr(M^3) + 3 Tr(M K^2)`.
     Formalized over arbitrary `n x n` `ZOmega` matrices via cyclic trace invariance
     and Hermitian / skew-Hermitian adjoints. -/
-def matMul {n : Nat} (A B : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega :=
-  fun i j =>
-    (List.finRange n).foldl (fun acc k => ZOmega.add acc (ZOmega.mul (A i k) (B k j))) ZOmega.zero
-
-def matAdd {n : Nat} (A B : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega :=
-  fun i j => ZOmega.add (A i j) (B i j)
-
+/-- Matrix subtraction and conjugate transpose over `Z[omega]`. -/
 def matSub {n : Nat} (A B : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega :=
   fun i j => ZOmega.sub (A i j) (B i j)
 
 def matH {n : Nat} (A : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega :=
   fun i j => ZOmega.conj (A j i)
-
-def matTr {n : Nat} (A : Fin n → Fin n → ZOmega) : ZOmega :=
-  (List.finRange n).foldl (fun acc i => ZOmega.add acc (A i i)) ZOmega.zero
 
 /-- `2 * Re(a + b * omega) = 2a - b` in `Z[omega]`, since `Re(omega) = -1/2`. -/
 def twoRe (z : ZOmega) : Int := 2 * z.a - z.b
@@ -1040,7 +1031,7 @@ theorem weyl_heisenberg_n3_rayleigh_lower_bound :
 
 /-- Theorem 16: Universal exact 2x2 Hermitian Sum-of-Squares positivity identity (zero square roots!):
     For ALL `r1, r2, alpha, beta, u1, v1, u2, v2 : Int`,
-      `r1 * (r1 * (u1^2 + v1^2) + 14 * (alpha*(u1*u2 + v1*v2) + beta*(u1*v2 - v1*u2)) + r2 * (u2^2 + v2^2))`
+      `r1 * (r1 * (u1^2 + v1^2) + 14 * (alpha*(u1*u2 + v1*v2) + beta*(v1*u2 - u1*v2)) + r2 * (u2^2 + v2^2))`
       `= (r1*u1 + 7*alpha*u2 - 7*beta*v2)^2 + (r1*v1 + 7*alpha*v2 + 7*beta*u2)^2`
       `  + (r1*r2 - 49*(alpha^2 + beta^2)) * (u2^2 + v2^2)`.
     Consequently, whenever `r1 > 0` and `r1 * r2 > 49 * (alpha^2 + beta^2)`, the 2x2 Hermitian
