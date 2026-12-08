@@ -109,10 +109,11 @@ theorem hadamard_sinh_antisymmetry (ra rc : Int) (alpha_ac alpha_ca : ZOmega)
     constructor <;> grind
 
 /-- Theorem 3: Explicit `N = 2` qubit cubic reduction of Theorem 1:
-    for the skew-Hermitian-Hadamard 3x3 matrix `[[0, x, z], [x, 0, y], [z, y, 0]]`,
+    for the symmetric zero-diagonal 3x3 matrix `[[0, z, y], [z, 0, x], [y, x, 0]]`
+    (equivalently `[[0, x, z], [x, 0, y], [z, y, 0]]`, matching Remark 2.4 up to permutation),
     the characteristic polynomial is `u^3 - (x^2 + y^2 + z^2) u - 2 x y z`,
     whose discriminant satisfies `(x^2 + y^2 + z^2)^3 >= 27 (x y z)^2`,
-    and for any root triple `(r1, r2, r3)` with `r1 <= r2 <= r3`, `r1 + r2 + r3 = 0`, `r1 < 0 < r3`,
+    and for any root triple `(r1, r2, r3)` with `r1 <= r2 <= r3`, `r1 + r2 + r3 = 0`,
     the rectification ratio satisfies `r3 <= 2 * (-r1)` and `(-r1) <= 2 * r3`. -/
 theorem qubit_cubic_master_reduction (u x y z r1 r2 r3 : Int)
     (hsum : r1 + r2 + r3 = 0) (hle12 : r1 ≤ r2) (hle23 : r2 ≤ r3) :
@@ -131,29 +132,10 @@ theorem qubit_cubic_master_reduction (u x y z r1 r2 r3 : Int)
   have ha : x * x ≥ 0 := hsq x
   have hb : y * y ≥ 0 := hsq y
   have hc : z * z ≥ 0 := hsq z
-  -- Exact AM-GM identity for a = x^2, b = y^2, c = z^2:
+  -- Exact symmetric sum-of-squares identity for a = x^2, b = y^2, c = z^2:
   -- 2 * ((a + b + c)^3 - 27 a b c)
-  -- = (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)
-  --   + 3 * (a * (b - c)^2 + b * (c - a)^2 + c * (a - b)^2) ... wait: check exact identity!
-  -- Actually: (a + b + c)^3 - 27 a b c
-  -- = (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2) / 2
-  --   + 9/2 * (a*(b-c)^2 + b*(c-a)^2 + c*(a-b)^2) ... let's check coefficient of a^3:
-  -- 1/2 * (2 a^3) + 0 = a^3; coeff of a^2 b: 1/2 * (-2 + 2 + 1 - 2?) Let's use the exact identity:
-  -- 2 * ((a+b+c)^3 - 27 a b c) = (a + 4*b + 4*c)*(b - c)^2 ... NO, even simpler:
-  -- (a+b+c)^3 - 27 a b c = (a-b)^2*(a+b+7*c)/2 + ... Let's use the famous symmetric SOS:
-  -- 2 * ((a+b+c)^3 - 27*a*b*c)
-  --   = (a + b + c)*((a - b)^2 + (b - c)^2 + (c - a)^2) + 3*(a*(b - c)^2 + b*(c - a)^2 + c*(a - b)^2)
-  -- Check coeff of a^3: 1*2 + 0 = 2. Coeff of a^2 b: (1*(-2) + 1*2) + 3*(1 + 1) = 6.
-  -- Check LHS coeff of a^2 b: 2 * 3 = 6!
-  -- Check coeff of a b c: (1*0 + 1*(-2) + 1*(-2) + ... wait: (a-b)^2+(b-c)^2+(c-a)^2 = 2(a^2+b^2+c^2-ab-bc-ca),
-  -- so (a+b+c)*2(a^2+b^2+c^2-ab-bc-ca) = 2(a^3+b^3+c^3 - 3abc) + 2(a^2b+...+ab^2) - 6abc?
-  -- Wait: 2*(a+b+c)*(a^2+b^2+c^2-ab-bc-ca) = 2*(a^3+b^3+c^3 - 3abc)!
-  -- And 2*(a+b+c)^3 - 54 abc - 2*(a^3+b^3+c^3 - 3abc) = 6*(a^2 b + a b^2 + b^2 c + b c^2 + c^2 a + c a^2 - 6 abc)
-  -- = 6*(a*(b - c)^2 + b*(c - a)^2 + c*(a - b)^2)!!
-  -- YES!! EXACT IDENTITY:
-  -- 2 * ((a+b+c)^3 - 27 a b c)
   --   = (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)
-  --     + 6 * (a * (b - c)^2 + b * (c - a)^2 + c * (a - b)^2)!!
+  --     + 6 * (a * (b - c)^2 + b * (c - a)^2 + c * (a - b)^2).
   let a := x * x
   let b := y * y
   let c := z * z
@@ -546,19 +528,16 @@ def jPoly (x : Int) : Nat → Int
   | 1 => x
   | n + 2 => x * jPoly x (n + 1) - ((n + 2 : Int) * (n + 1 : Int)) * jPoly x n
 
-/-- Theorem 10: Exact Jacobi-Mittag-Leffler correspondence and explicit closed-form verification
-    for `k = 1, 2, 3, 4`:
+/-- Theorem 10: Positivity of all Jacobi squared off-diagonal weights and explicit closed-form
+    verification of `hPoly` and `jPoly` for `k = 1, 2, 3, 4`:
     (a) For ALL `n : Nat`, the squared off-diagonal weight `b_{n+2}^2 = (n + 2) * (n + 1) > 0`
-        is strictly positive (so `J_{2k}` is an irreducible Hermitian Jacobi matrix with `2k`
-        distinct real eigenvalues `+- omega_1, ..., +- omega_k`, and `0_1 (+) A_{2k}^Jacobi`
-        has `2k + 1` simple purely imaginary eigenvalues `{0, +- i omega_1, ..., +- i omega_k}`),
-    (b) On the imaginary axis (`x = lam` with sign flip `h_{n+1}(i x) = i^{n+1} x j_n(x)`),
-        for ALL `k : Nat`, `h_{2k+1}(lam)` matches `lam * jPoly` under `x^2 <-> -lam^2`,
-        explicitly verified for `k = 1, 2, 3, 4`:
+        is strictly positive;
+    (b) Explicit closed-form identities for `k = 1, 2, 3, 4`:
           `h_3(lam) = lam * (lam^2 + 2)`,
           `h_5(lam) = lam * (lam^4 + 20 lam^2 + 24)`,
           `h_7(lam) = lam * (lam^6 + 70 lam^4 + 784 lam^2 + 720)`,
-          `h_9(lam) = lam * (lam^8 + 168 lam^6 + 6384 lam^4 + 52352 lam^2 + 40320)`. -/
+          `h_9(lam) = lam * (lam^8 + 168 lam^6 + 6384 lam^4 + 52352 lam^2 + 40320)`,
+        matching `jPoly x (2*k)` under `x^2 <-> -lam^2`. -/
 theorem mittag_leffler_jacobi_positivity_all_k (lam x : Int) (n : Nat) :
     ((n + 2) * (n + 1) > 0) ∧
     (hPoly lam 3 = lam * (lam ^ 2 + 2)) ∧
@@ -740,12 +719,12 @@ def matH {n : Nat} (A : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega
 /-- `2 * Re(a + b * omega) = 2a - b` in `Z[omega]`, since `Re(omega) = -1/2`. -/
 def twoRe (z : ZOmega) : Int := 2 * z.a - z.b
 
-/-- Theorem 13: Cubic trace conservation law (scalar/commuting and trace-level):
-    For any `tM3, tM2K, tMK2, tK3 : ZOmega` satisfying the Hermitian/skew-Hermitian trace symmetries
-    `conj(tM3) = tM3`, `conj(tM2K) = -tM2K`, `conj(tMK2) = tMK2`, `conj(tK3) = -tK3`,
-    the real part of `Tr((M + K)^3) = tM3 + 3 tM2K + 3 tMK2 + tK3` equals
+/-- Theorem 13: Scalar trace-level core of the cubic trace conservation law:
+    Given four `ZOmega` trace values `tM3, tM2K, tMK2, tK3` satisfying the Hermitian/skew-Hermitian
+    conjugation symmetries `conj(tM3) = tM3`, `conj(tM2K) = -tM2K`, `conj(tMK2) = tMK2`,
+    `conj(tK3) = -tK3`, the real part of `tM3 + 3 tM2K + 3 tMK2 + tK3` equals
     `Re(tM3) + 3 Re(tMK2)` (doubled: `twoRe = twoRe tM3 + 3 * twoRe tMK2`),
-    so `twoRe(Tr((M + K)^3)) = 0` iff `twoRe(tM3) + 3 * twoRe(tMK2) = 0`. -/
+    so `twoRe(total) = 0` iff `twoRe(tM3) + 3 * twoRe(tMK2) = 0`. -/
 theorem cubic_trace_conservation_law (tM3 tM2K tMK2 tK3 : ZOmega)
     (h1 : ZOmega.conj tM3 = tM3)
     (h2 : ZOmega.conj tM2K = ZOmega.neg tM2K)

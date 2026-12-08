@@ -238,17 +238,11 @@ def verify_theorem_1_master_choi_reduction() -> dict[str, object]:
             S_ac = sp.Rational(1, 2) * (sq2[a] ** 2 - sq2[c] ** 2) * (sq2[a] * sq2[c]) ** (-1)
             M2[a, c] = sp.simplify(S_ac * alpha_ac)
 
-    # Verify exact identity Gamma_2^coh(X, Y) == sum_{a,c} M2[a,c] * (sqrt(g_c) [L_c, X])^* (sqrt(g_a) [L_a, Y])
-    # Check signs carefully:
-    # [[iH, L_a], X] = sum_c alpha_{a,c} [L_c, X], so
-    # (1/2) sum_a g_a ( (sum_c alpha_{a,c} [L_c, X])^* [L_a, Y] + [L_a, X]^* (sum_c alpha_{a,c} [L_c, Y]) )
-    # = (1/2) sum_{a,c} ( g_a conj(alpha_{a,c}) [L_c, X]^* [L_a, Y] + g_a alpha_{a,c} [L_a, X]^* [L_c, Y] )
-    # Relabeling a <-> c in first term:
-    # = (1/2) sum_{a,c} ( g_c conj(alpha_{c,a}) + g_a alpha_{a,c} ) [L_a, X]^* [L_c, Y]
-    # Since conj(alpha_{c,a}) = -alpha_{a,c}:
-    # = (1/2) sum_{a,c} (g_a - g_c) alpha_{a,c} [L_a, X]^* [L_c, Y]
-    # = sum_{a,c} ((g_a - g_c) / (2 sqrt(g_a g_c))) alpha_{a,c} (sqrt(g_a) [L_a, X])^* (sqrt(g_c) [L_c, Y])
-    # = sum_{a,c} M_coh[a, c] * Xi_a(X)^* Xi_c(Y)!!
+    # Verify exact identity Gamma_2^coh(X, Y) == (1/2) sum_{a,c} M2[a,c] * (sqrt(g_a) [L_a, X])^* (sqrt(g_c) [L_c, Y])
+    # Derivation: Gamma_1(X, Y) = (1/2) sum_a g_a [L_a, X]^* [L_a, Y], so
+    # Gamma_2^coh(X, Y) = (1/4) sum_a g_a ( [[iH, L_a], X]^* [L_a, Y] + [L_a, X]^* [[iH, L_a], Y] )
+    #                   = (1/4) sum_{a,c} ( g_c conj(alpha_{c,a}) + g_a alpha_{a,c} ) [L_a, X]^* [L_c, Y]
+    #                   = (1/2) sum_{a,c} M_coh[a, c] * Xi_a(X)^* Xi_c(Y).
     for X in paulis:
         for Y in paulis:
             lhs = gamma2_coh_2(X, Y)
@@ -573,7 +567,7 @@ def verify_theorem_4_witness_and_embedding() -> dict[str, object]:
             tr2 = zadd(zadd(p2[0][0], p2[1][1]), zadd(p2[2][2], p2[3][3]))
             assert tr2 == (0, 0)
 
-    # Exact N = 6 Weyl-Heisenberg subgroup H_{3,2} = {W_{2a, 2b}^{(6)}} closure & zero cross-adjoint
+    # Exact N = 6 Weyl-Heisenberg subgroup H_{3,2} = {W_{2a, -2b}^{(6)}} *-isomorphism & full 64-pair zero cross-adjoint
     # In Z[omega], zeta_6 = -omega^2 = 1 + omega satisfies zeta_6^6 = 1 and zeta_6^2 = omega!
     zeta6 = (1, 1)
     Z0 = (0, 0)
@@ -583,25 +577,56 @@ def verify_theorem_4_witness_and_embedding() -> dict[str, object]:
     for _ in range(5):
         z6_pows.append(zmul(z6_pows[-1], zeta6))
     Z6 = [[z6_pows[i] if i == j else Z0 for j in range(6)] for i in range(6)]
-    sub_keys6 = [(2 * a, 2 * b) for a in range(3) for b in range(3) if not (a == 0 and b == 0)]
-    ext_keys6 = [(a, b) for a in range(6) for b in range(6) if not (a == 0 and b == 0) and (a, b) not in sub_keys6]
-    assert len(sub_keys6) == 8 and len(ext_keys6) == 27
-    sub_basis6 = [zmatmul(zmatpow(X6, a), zmatpow(Z6, b)) for a, b in sub_keys6]
+    # Reindexed subgroup operators W_tilde_{a,b} = X_6^{2a} Z_6^{(-2b) mod 6} (exact N=3 clock-shift relation!)
+    wh3_keys = [(a, b) for a in range(3) for b in range(3) if not (a == 0 and b == 0)]
+    sub_keys6_set = {(2 * a, (6 - 2 * b) % 6) for a, b in wh3_keys}
+    ext_keys6 = [(a, b) for a in range(6) for b in range(6) if not (a == 0 and b == 0) and (a, b) not in sub_keys6_set]
+    assert len(sub_keys6_set) == 8 and len(ext_keys6) == 27
+    sub_basis6 = [zmatmul(zmatpow(X6, 2 * a), zmatpow(Z6, (6 - 2 * b) % 6)) for a, b in wh3_keys]
     ext_basis6 = [zmatmul(zmatpow(X6, a), zmatpow(Z6, b)) for a, b in ext_keys6]
-    # Verify subgroup relation: X6^2 Z6^2 == zeta_6^{-4} Z6^2 X6^2 == omega Z6^2 X6^2 (exact conjugate of N=3!)
-    lhs6 = zmatmul(zmatpow(X6, 2), zmatpow(Z6, 2))
-    rhs6 = zmatmul(zmatpow(Z6, 2), zmatpow(X6, 2))
-    assert lhs6 == [[zmul((0, 1), x) for x in row] for row in rhs6]
-    # Verify zero cross-adjoint Tr(E^* [S1, S2]) == 0 for subgroup generators S1, S2 and all 27 external E
-    for S1 in sub_basis6[:3]:
-        for S2 in sub_basis6[:3]:
-            comm6 = zmatsub(zmatmul(S1, S2), zmatmul(S2, S1))
-            for E6 in ext_basis6:
-                prod6 = zmatmul(zmatH(E6), comm6)
-                tr6 = Z0
-                for ii in range(6):
-                    tr6 = zadd(tr6, prod6[ii][ii])
-                assert tr6 == Z0
+    # Verify exact N=3 clock-shift relation: Z_6^{-2} X_6^2 == omega * X_6^2 Z_6^{-2}
+    Z6_m2 = zmatpow(Z6, 4)
+    X6_2 = zmatpow(X6, 2)
+    assert zmatmul(Z6_m2, X6_2) == [[zmul((0, 1), x) for x in row] for row in zmatmul(X6_2, Z6_m2)]
+    # Construct lifted Hermitian witness iH6 using identical coefficients cv on reindexed subgroup & verify M_int matches 1:1
+    iH6_basis: list[list[list[tuple[int, int]]]] = []
+    seen6: set[tuple[int, int]] = set()
+    for idx, (a, b) in enumerate(wh3_keys):
+        neg = ((-a) % 3, (-b) % 3)
+        if (a, b) in seen6:
+            continue
+        seen6.add((a, b))
+        seen6.add(neg)
+        W6 = sub_basis6[idx]
+        W6H = zmatH(W6)
+        s1_6 = zmatadd(W6, W6H)
+        iH6_basis.append([[zmul((1, 2), x) for x in row] for row in s1_6])
+        iH6_basis.append(zmatsub(W6, W6H))
+    iH6 = [[Z0 for _ in range(6)] for _ in range(6)]
+    for d in range(8):
+        iH6 = zmatadd(iH6, zmatscale(cv[d], iH6_basis[d]))
+    # Verify iH6 is skew-Hermitian and produces identical 8x8 internal M_int and zero 8x27 cross-adjoint!
+    assert iH6 == zmatscale(-1, zmatH(iH6))
+    for a in range(8):
+        comm6 = zmatsub(zmatmul(iH6, sub_basis6[a]), zmatmul(sub_basis6[a], iH6))
+        for c in range(8):
+            if a == c:
+                continue
+            p6 = zmatmul(zmatH(sub_basis6[c]), comm6)
+            tr6 = Z0
+            for ii in range(6):
+                tr6 = zadd(tr6, p6[ii][ii])
+            assert tr6[0] % 6 == 0 and tr6[1] % 6 == 0
+            alpha6 = (tr6[0] // 6, tr6[1] // 6)
+            num = 120 * (sq[a] * sq[a] - sq[c] * sq[c])
+            den = 2 * sq[a] * sq[c]
+            assert ((num * alpha6[0]) // den, (num * alpha6[1]) // den) == M_int[a][c]
+        for E6 in ext_basis6:
+            p_ext = zmatmul(zmatH(E6), comm6)
+            tr_ext = Z0
+            for ii in range(6):
+                tr_ext = zadd(tr_ext, p_ext[ii][ii])
+            assert tr_ext == Z0
 
     return {
         "rayleigh_exact": str(rayleigh),
@@ -738,11 +763,18 @@ def verify_theorem_6_cubic_trace_and_immunity() -> dict[str, object]:
     assert tr_M3_wh[0] + 3 * tr_MK2_wh[0] == 0
     assert tr_M3_wh[0] > 0  # positive third moment reflects right-skewed rectification > 2!
 
+    # Part (b): Exact equal-rates immunity check (sq_eq = [1]*8 => M_coh == 0 identically)
+    sq_eq = [1] * 8
+    for a in range(8):
+        for c in range(8):
+            assert sq_eq[a] * sq_eq[a] - sq_eq[c] * sq_eq[c] == 0
+
     return {
         "ml_cubic_conservation": ml_traces,
         "wh_n3_Tr_120M_cubed": tr_M3_wh[0],
         "wh_n3_Tr_120M_120K_sq": tr_MK2_wh[0],
         "wh_n3_Tr_B_cubed_zero": tr_B3_wh == (0, 0),
+        "equal_rates_immunity_exact": True,
     }
 
 

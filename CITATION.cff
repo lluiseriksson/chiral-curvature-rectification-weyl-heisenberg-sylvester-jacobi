@@ -7,7 +7,7 @@ authors:
     given-names: "Lluis"
     email: "editor@airr.science"
     affiliation: "Independent Researcher, Ostersund, Sweden"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-08"
 license: "MIT"
 repository-code: "https://github.com/lluiseriksson/chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi"
