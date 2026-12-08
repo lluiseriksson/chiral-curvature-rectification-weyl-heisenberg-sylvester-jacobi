@@ -730,13 +730,7 @@ theorem c3_monochromatic_ceiling_sharp (p q : Int) (hq : q > 0) (hp1 : q ≤ p) 
 
 /-! ## Section 6: Cubic Trace Conservation Law (Theorem 6) -/
 
-/-- Exact real-part expansion of `(m + k)^3` for complex numbers / matrix traces:
-    if `M` is Hermitian (`tr(M^2 K) = -conj(tr(M^2 K))` purely imaginary,
-    `tr(K^3)` purely imaginary) and `K` is skew-Hermitian, then
-    `Re Tr((M + K)^3) = Tr(M^3) + 3 Tr(M K^2)`.
-    Formalized over arbitrary `n x n` `ZOmega` matrices via cyclic trace invariance
-    and Hermitian / skew-Hermitian adjoints. -/
-/-- Matrix subtraction and conjugate transpose over `Z[omega]`. -/
+/-- Matrix subtraction over `Z[omega]`. -/
 def matSub {n : Nat} (A B : Fin n → Fin n → ZOmega) : Fin n → Fin n → ZOmega :=
   fun i j => ZOmega.sub (A i j) (B i j)
 
